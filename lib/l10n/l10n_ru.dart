@@ -9,6 +9,93 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get agentRoutes => 'Локальная маршрутизация';
+
+  @override
+  String get agentChat => 'Чат с моделью';
+
+  @override
+  String get agentRouteHelp =>
+      'Обработка на устройстве без ключа API. До 20 правил через запятую или с новой строки. Нажмите на пример.';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin → DIRECT, TikTok → UK, example.com → US';
+
+  @override
+  String get agentReview =>
+      'Новые правила приоритетнее. Регион определяется по имени группы. Проверьте назначения.';
+
+  @override
+  String get agentIncomplete =>
+      'Проверьте формат, домены и цели. Не повторяйте сервисы.';
+
+  @override
+  String get agentNoChange => 'Эти правила уже настроены.';
+
+  @override
+  String get agentSaved => 'Правила сохранены в профиле.';
+
+  @override
+  String get agentCheckFailed =>
+      'Не удалось проверить или сохранить правила. Проверьте ядро и профиль.';
+
+  @override
+  String get agentReloadFailed =>
+      'Изменения сохранены, но перезагрузка не удалась. Проверьте профиль.';
+
+  @override
+  String get agentTitle => 'ИИ-помощник';
+
+  @override
+  String get agentModel => 'Модель';
+
+  @override
+  String get agentUrl => 'Базовый URL';
+
+  @override
+  String get agentKey => 'Ключ API';
+
+  @override
+  String get agentSetup => 'Настроить модель';
+
+  @override
+  String get agentHint => 'Спросите о маршрутизации или смените режим';
+
+  @override
+  String get agentExample => 'Когда использовать режим правил?';
+
+  @override
+  String get agentPrivacy =>
+      'Модели отправляются последние сообщения, режим, состояние службы и ядра, а также наличие профиля. Не вводите секреты. Изменения требуют подтверждения.';
+
+  @override
+  String get agentSettingsHelp =>
+      'Укажите адрес, совместимый с OpenAI Chat Completions. Сохраняются только URL и модель. При выходе или смене URL ключ удаляется.';
+
+  @override
+  String get agentInvalid =>
+      'Проверьте модель и ключ. Нужен HTTPS или локальный HTTP без учётных данных и параметров запроса.';
+
+  @override
+  String get agentAccess => 'Нет доступа. Проверьте ключ и права.';
+
+  @override
+  String get agentNetwork => 'Ошибка запроса. Проверьте адрес, модель и сеть.';
+
+  @override
+  String get agentResponse => 'Некорректный ответ. Ничего не изменено.';
+
+  @override
+  String get agentStale => 'Профиль или режим изменён. Спросите снова.';
+
+  @override
+  String get agentYou => 'Вы';
+
+  @override
+  String get agentTimeout => 'Время ожидания истекло. Повторите запрос.';
+
+  @override
   String get rule => 'Правило';
 
   @override

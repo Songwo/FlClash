@@ -9,6 +9,94 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get agentRoutes => 'Enrutamiento local';
+
+  @override
+  String get agentChat => 'Chatear con el modelo';
+
+  @override
+  String get agentRouteHelp =>
+      'Se procesa en el dispositivo sin clave API. Hasta 20 rutas separadas por comas o saltos de línea. Pulsa el ejemplo.';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin → DIRECT, TikTok → UK, example.com → US';
+
+  @override
+  String get agentReview =>
+      'Las reglas nuevas tienen prioridad. La región se deduce del nombre del grupo. Revisa los destinos.';
+
+  @override
+  String get agentIncomplete =>
+      'Comprueba el formato, los dominios y los destinos. No repitas servicios.';
+
+  @override
+  String get agentNoChange => 'Las reglas ya existen.';
+
+  @override
+  String get agentSaved => 'Reglas guardadas en el perfil.';
+
+  @override
+  String get agentCheckFailed =>
+      'No se pudo validar o guardar. Revisa el núcleo y el perfil.';
+
+  @override
+  String get agentReloadFailed =>
+      'Cambios guardados, pero falló la recarga. Revisa el perfil.';
+
+  @override
+  String get agentTitle => 'Asistente de IA';
+
+  @override
+  String get agentModel => 'Modelo';
+
+  @override
+  String get agentUrl => 'URL base';
+
+  @override
+  String get agentKey => 'Clave API';
+
+  @override
+  String get agentSetup => 'Configurar modelo';
+
+  @override
+  String get agentHint => 'Pregunta por las rutas o pide cambiar de modo';
+
+  @override
+  String get agentExample => '¿Cuándo usar el modo de reglas?';
+
+  @override
+  String get agentPrivacy =>
+      'El modelo recibe los mensajes recientes, el modo, el estado del servicio y del núcleo y si hay un perfil seleccionado. No escribas secretos. Los cambios requieren confirmación.';
+
+  @override
+  String get agentSettingsHelp =>
+      'Usa una API compatible con OpenAI Chat Completions. Solo se guardan la URL y el modelo. La clave se borra al salir o cambiar la URL.';
+
+  @override
+  String get agentInvalid =>
+      'Revisa el modelo y la clave. Usa HTTPS o HTTP local sin credenciales ni parámetros.';
+
+  @override
+  String get agentAccess => 'Acceso denegado. Revisa la clave y los permisos.';
+
+  @override
+  String get agentNetwork =>
+      'Error de solicitud. Revisa la URL, el modelo y la red.';
+
+  @override
+  String get agentResponse => 'Respuesta no válida. No se aplicaron cambios.';
+
+  @override
+  String get agentStale => 'El perfil o el modo cambió. Vuelve a preguntar.';
+
+  @override
+  String get agentYou => 'Tú';
+
+  @override
+  String get agentTimeout => 'Tiempo agotado. Inténtalo de nuevo.';
+
+  @override
   String get rule => 'Regla';
 
   @override

@@ -9,6 +9,89 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get agentRoutes => '로컬 라우팅';
+
+  @override
+  String get agentChat => '모델과 대화';
+
+  @override
+  String get agentRouteHelp =>
+      'API 키 없이 기기에서 처리합니다. 쉼표나 줄바꿈으로 최대 20개까지 입력하세요. 예시를 눌러 보세요.';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin → DIRECT, TikTok → UK, example.com → US';
+
+  @override
+  String get agentReview => '새 규칙이 우선합니다. 지역은 그룹 이름으로만 판단하므로 대상을 확인하세요.';
+
+  @override
+  String get agentIncomplete => '형식, 도메인, 대상을 확인하세요. 같은 서비스를 중복 지정하지 마세요.';
+
+  @override
+  String get agentNoChange => '이미 설정된 규칙입니다.';
+
+  @override
+  String get agentSaved => '현재 프로필에 저장했습니다.';
+
+  @override
+  String get agentCheckFailed => '규칙 검증 또는 저장 실패. 코어와 프로필을 확인하세요.';
+
+  @override
+  String get agentReloadFailed => '저장했지만 다시 로드하지 못했습니다. 프로필을 확인하세요.';
+
+  @override
+  String get agentTitle => 'AI 도우미';
+
+  @override
+  String get agentModel => '모델';
+
+  @override
+  String get agentUrl => '기본 URL';
+
+  @override
+  String get agentKey => 'API 키';
+
+  @override
+  String get agentSetup => '모델 설정';
+
+  @override
+  String get agentHint => '라우팅 질문 또는 모드 변경 요청';
+
+  @override
+  String get agentExample => '규칙 모드는 언제 사용하나요?';
+
+  @override
+  String get agentPrivacy =>
+      '전송 시 최근 대화, 모드, 서비스 및 코어 상태, 프로필 선택 여부를 모델과 공유합니다. 비밀 정보는 입력하지 마세요. 변경하려면 확인이 필요합니다.';
+
+  @override
+  String get agentSettingsHelp =>
+      'OpenAI Chat Completions 호환 API를 사용하세요. URL과 모델만 저장합니다. 페이지를 나가거나 URL을 변경하면 키가 삭제됩니다.';
+
+  @override
+  String get agentInvalid =>
+      '모델과 키를 확인하세요. 인증 정보와 쿼리가 없는 HTTPS 또는 로컬 HTTP를 사용하세요.';
+
+  @override
+  String get agentAccess => '접근이 거부되었습니다. 키와 권한을 확인하세요.';
+
+  @override
+  String get agentNetwork => '요청 실패. 주소, 모델, 네트워크를 확인하세요.';
+
+  @override
+  String get agentResponse => '잘못된 응답입니다. 변경 사항이 없습니다.';
+
+  @override
+  String get agentStale => '프로필 또는 모드가 변경되었습니다. 다시 요청하세요.';
+
+  @override
+  String get agentYou => '나';
+
+  @override
+  String get agentTimeout => '시간이 초과되었습니다. 다시 시도하세요.';
+
+  @override
   String get rule => '규칙';
 
   @override

@@ -9,6 +9,86 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get agentRoutes => '本地智能分流';
+
+  @override
+  String get agentChat => '与模型对话';
+
+  @override
+  String get agentRouteHelp => '本机解析，无需 API 密钥。每行一条或用逗号分隔，最多 20 条。点击示例即可试用。';
+
+  @override
+  String get agentRouteExample => '抖音直连，TikTok 走英国，example.com 走美国';
+
+  @override
+  String get agentReview => '新增规则会排在现有规则前面。地区只按组名匹配，请核对每个目标。';
+
+  @override
+  String get agentIncomplete => '请检查语句、域名和目标。同一服务只能指定一次。';
+
+  @override
+  String get agentNoChange => '这些规则已存在，无需重复添加。';
+
+  @override
+  String get agentSaved => '已保存到当前配置。';
+
+  @override
+  String get agentCheckFailed => '无法验证或保存规则，请检查内核和配置。';
+
+  @override
+  String get agentReloadFailed => '更改已保存，但重新加载失败。请检查配置后重试。';
+
+  @override
+  String get agentTitle => 'AI 助手';
+
+  @override
+  String get agentModel => '模型';
+
+  @override
+  String get agentUrl => '接口地址';
+
+  @override
+  String get agentKey => 'API 密钥';
+
+  @override
+  String get agentSetup => '配置模型';
+
+  @override
+  String get agentHint => '询问分流策略，或要求切换模式';
+
+  @override
+  String get agentExample => '什么时候适合用规则模式？';
+
+  @override
+  String get agentPrivacy =>
+      '发送时会将近期对话、模式、服务与内核状态、是否已选配置交给此模型。请勿输入密钥或订阅链接。更改前需要你确认。';
+
+  @override
+  String get agentSettingsHelp =>
+      '使用兼容 OpenAI Chat Completions 的接口。仅保存地址和模型名。离开助手页面或修改地址会清除密钥。';
+
+  @override
+  String get agentInvalid => '请检查模型和密钥。地址须用 HTTPS 或本机 HTTP，不含凭据或查询参数。';
+
+  @override
+  String get agentAccess => '访问被拒绝，请检查 API 密钥和模型权限。';
+
+  @override
+  String get agentNetwork => '请求失败，请检查接口地址、模型名和网络。';
+
+  @override
+  String get agentResponse => '模型回复格式异常，未做更改。';
+
+  @override
+  String get agentStale => '配置或模式已变化，请重新提问。';
+
+  @override
+  String get agentYou => '你';
+
+  @override
+  String get agentTimeout => '模型响应超时，请重试。';
+
+  @override
   String get rule => '规则';
 
   @override

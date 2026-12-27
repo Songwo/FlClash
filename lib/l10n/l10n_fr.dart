@@ -9,6 +9,94 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get agentRoutes => 'Routage local';
+
+  @override
+  String get agentChat => 'Discuter avec le modèle';
+
+  @override
+  String get agentRouteHelp =>
+      'Traitement local sans clé API. Jusqu’à 20 règles, séparées par des virgules ou des retours à la ligne. Touchez l’exemple.';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin → DIRECT, TikTok → UK, example.com → US';
+
+  @override
+  String get agentReview =>
+      'Les nouvelles règles sont prioritaires. La région dépend du nom du groupe. Vérifiez les cibles.';
+
+  @override
+  String get agentIncomplete =>
+      'Vérifiez le format, les domaines et les cibles. Ne répétez pas les services.';
+
+  @override
+  String get agentNoChange => 'Ces règles existent déjà.';
+
+  @override
+  String get agentSaved => 'Règles enregistrées dans ce profil.';
+
+  @override
+  String get agentCheckFailed =>
+      'Validation ou enregistrement impossible. Vérifiez le noyau et le profil.';
+
+  @override
+  String get agentReloadFailed =>
+      'Modifications enregistrées, mais rechargement impossible. Vérifiez le profil.';
+
+  @override
+  String get agentTitle => 'Assistant IA';
+
+  @override
+  String get agentModel => 'Modèle';
+
+  @override
+  String get agentUrl => 'URL de base';
+
+  @override
+  String get agentKey => 'Clé API';
+
+  @override
+  String get agentSetup => 'Configurer un modèle';
+
+  @override
+  String get agentHint => 'Posez une question ou demandez un autre mode';
+
+  @override
+  String get agentExample => 'Quand utiliser le mode Règles ?';
+
+  @override
+  String get agentPrivacy =>
+      'Le modèle reçoit les messages récents, le mode, l’état du service et du noyau et la présence d’un profil. Évitez les données sensibles. Toute modification demande confirmation.';
+
+  @override
+  String get agentSettingsHelp =>
+      'Utilisez une API compatible OpenAI Chat Completions. Seuls l’URL et le modèle sont enregistrés. La clé est effacée en quittant la page ou en changeant l’URL.';
+
+  @override
+  String get agentInvalid =>
+      'Vérifiez le modèle et la clé. Utilisez HTTPS ou HTTP local, sans identifiants ni paramètres.';
+
+  @override
+  String get agentAccess => 'Accès refusé. Vérifiez la clé et les droits.';
+
+  @override
+  String get agentNetwork =>
+      'Échec de la requête. Vérifiez l’URL, le modèle et le réseau.';
+
+  @override
+  String get agentResponse => 'Réponse incorrecte. Aucune modification.';
+
+  @override
+  String get agentStale => 'Profil ou mode modifié. Réessayez.';
+
+  @override
+  String get agentYou => 'Vous';
+
+  @override
+  String get agentTimeout => 'Délai dépassé. Réessayez.';
+
+  @override
   String get rule => 'Règle';
 
   @override

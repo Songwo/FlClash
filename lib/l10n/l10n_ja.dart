@@ -9,6 +9,89 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get agentRoutes => 'ローカル振り分け';
+
+  @override
+  String get agentChat => 'モデルとチャット';
+
+  @override
+  String get agentRouteHelp =>
+      '端末で処理します。API キーは不要です。改行かカンマで最大 20 件入力できます。例をタップして試せます。';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin → DIRECT, TikTok → UK, example.com → US';
+
+  @override
+  String get agentReview => '新規ルールが優先されます。地域はグループ名で判定するため、各宛先を確認してください。';
+
+  @override
+  String get agentIncomplete => '構文、ドメイン、宛先を確認してください。同じサービスは一度だけ指定できます。';
+
+  @override
+  String get agentNoChange => 'すでに設定されています。';
+
+  @override
+  String get agentSaved => 'このプロファイルに保存しました。';
+
+  @override
+  String get agentCheckFailed => '検証または保存できません。コアとプロファイルを確認してください。';
+
+  @override
+  String get agentReloadFailed => '保存後に再読み込みできません。プロファイルを確認してください。';
+
+  @override
+  String get agentTitle => 'AI アシスタント';
+
+  @override
+  String get agentModel => 'モデル';
+
+  @override
+  String get agentUrl => 'ベース URL';
+
+  @override
+  String get agentKey => 'API キー';
+
+  @override
+  String get agentSetup => 'モデルを設定';
+
+  @override
+  String get agentHint => 'ルーティングの質問やモード変更を入力';
+
+  @override
+  String get agentExample => 'ルールモードはいつ使いますか？';
+
+  @override
+  String get agentPrivacy =>
+      '送信時に最近の会話、モード、サービスとコアの状態、プロファイル選択の有無をモデルに共有します。秘密情報は入力しないでください。変更には確認が必要です。';
+
+  @override
+  String get agentSettingsHelp =>
+      'OpenAI Chat Completions 互換の接続先を指定します。URL とモデルのみ保存されます。ページを離れるか URL を変えるとキーは消去されます。';
+
+  @override
+  String get agentInvalid =>
+      'モデルとキーを確認し、認証情報やクエリのない HTTPS またはローカル HTTP を指定してください。';
+
+  @override
+  String get agentAccess => 'アクセスできません。キーと権限を確認してください。';
+
+  @override
+  String get agentNetwork => '接続先、モデル、ネットワークを確認してください。';
+
+  @override
+  String get agentResponse => '応答が不正です。変更はありません。';
+
+  @override
+  String get agentStale => 'プロファイルまたはモードが変わりました。再度お試しください。';
+
+  @override
+  String get agentYou => 'あなた';
+
+  @override
+  String get agentTimeout => 'タイムアウトしました。再試行してください。';
+
+  @override
   String get rule => 'ルール';
 
   @override

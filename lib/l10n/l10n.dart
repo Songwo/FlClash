@@ -105,6 +105,162 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @agentRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Local routing'**
+  String get agentRoutes;
+
+  /// No description provided for @agentChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with a model'**
+  String get agentChat;
+
+  /// No description provided for @agentRouteHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Processed locally, no API key needed. Enter up to 20 routes separated by commas or new lines. Tap the example to try it.'**
+  String get agentRouteHelp;
+
+  /// No description provided for @agentRouteExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Douyin direct, TikTok via UK, example.com via US'**
+  String get agentRouteExample;
+
+  /// No description provided for @agentReview.
+  ///
+  /// In en, this message translates to:
+  /// **'New rules take priority. Verify each target. Region matches use group names only.'**
+  String get agentReview;
+
+  /// No description provided for @agentIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the syntax, domains and targets. Use each service only once.'**
+  String get agentIncomplete;
+
+  /// No description provided for @agentNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are already configured.'**
+  String get agentNoChange;
+
+  /// No description provided for @agentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules saved to this profile.'**
+  String get agentSaved;
+
+  /// No description provided for @agentCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not validate or save the rules. Check the core and the profile.'**
+  String get agentCheckFailed;
+
+  /// No description provided for @agentReloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved, but reloading failed. Check the profile before retrying.'**
+  String get agentReloadFailed;
+
+  /// No description provided for @agentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Agent'**
+  String get agentTitle;
+
+  /// No description provided for @agentModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get agentModel;
+
+  /// No description provided for @agentUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Base URL'**
+  String get agentUrl;
+
+  /// No description provided for @agentKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get agentKey;
+
+  /// No description provided for @agentSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a model'**
+  String get agentSetup;
+
+  /// No description provided for @agentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about routing or request a mode change'**
+  String get agentHint;
+
+  /// No description provided for @agentExample.
+  ///
+  /// In en, this message translates to:
+  /// **'When should I use Rule mode?'**
+  String get agentExample;
+
+  /// No description provided for @agentPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending shares recent chat, mode, service and core status, and whether a profile is selected with this model. Keep secrets out of chat. Changes require confirmation.'**
+  String get agentPrivacy;
+
+  /// No description provided for @agentSettingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use an OpenAI-compatible Chat Completions endpoint. Only the URL and model are saved. The key is cleared on leaving this page or changing the URL.'**
+  String get agentSettingsHelp;
+
+  /// No description provided for @agentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the model and key. Use HTTPS or local HTTP, without credentials or query parameters.'**
+  String get agentInvalid;
+
+  /// No description provided for @agentAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied. Check the API key and model permissions.'**
+  String get agentAccess;
+
+  /// No description provided for @agentNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed. Check the endpoint, model and network.'**
+  String get agentNetwork;
+
+  /// No description provided for @agentResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid model response. No changes made.'**
+  String get agentResponse;
+
+  /// No description provided for @agentStale.
+  ///
+  /// In en, this message translates to:
+  /// **'The profile or mode changed. Ask again.'**
+  String get agentStale;
+
+  /// No description provided for @agentYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get agentYou;
+
+  /// No description provided for @agentTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The model timed out. Try again.'**
+  String get agentTimeout;
+
   /// No description provided for @rule.
   ///
   /// In en, this message translates to:

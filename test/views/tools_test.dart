@@ -4,6 +4,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/agent_routes.dart';
 import 'package:fl_clash/views/config/dns.dart';
 import 'package:fl_clash/views/config/general.dart';
 import 'package:fl_clash/views/config/mitm.dart';
@@ -67,6 +68,7 @@ void main() {
   );
 
   final toolDestinations = <String, Type>{
+    'AI Agent': AgentHome,
     'Theme': ThemeView,
     'Backup and restore': BackupAndRestore,
     'General': GeneralView,

@@ -9,6 +9,95 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get agentRoutes => 'Local routing';
+
+  @override
+  String get agentChat => 'Chat with a model';
+
+  @override
+  String get agentRouteHelp =>
+      'Processed locally, no API key needed. Enter up to 20 routes separated by commas or new lines. Tap the example to try it.';
+
+  @override
+  String get agentRouteExample =>
+      'Douyin direct, TikTok via UK, example.com via US';
+
+  @override
+  String get agentReview =>
+      'New rules take priority. Verify each target. Region matches use group names only.';
+
+  @override
+  String get agentIncomplete =>
+      'Check the syntax, domains and targets. Use each service only once.';
+
+  @override
+  String get agentNoChange => 'These rules are already configured.';
+
+  @override
+  String get agentSaved => 'Rules saved to this profile.';
+
+  @override
+  String get agentCheckFailed =>
+      'Could not validate or save the rules. Check the core and the profile.';
+
+  @override
+  String get agentReloadFailed =>
+      'Changes saved, but reloading failed. Check the profile before retrying.';
+
+  @override
+  String get agentTitle => 'AI Agent';
+
+  @override
+  String get agentModel => 'Model';
+
+  @override
+  String get agentUrl => 'Base URL';
+
+  @override
+  String get agentKey => 'API key';
+
+  @override
+  String get agentSetup => 'Set up a model';
+
+  @override
+  String get agentHint => 'Ask about routing or request a mode change';
+
+  @override
+  String get agentExample => 'When should I use Rule mode?';
+
+  @override
+  String get agentPrivacy =>
+      'Sending shares recent chat, mode, service and core status, and whether a profile is selected with this model. Keep secrets out of chat. Changes require confirmation.';
+
+  @override
+  String get agentSettingsHelp =>
+      'Use an OpenAI-compatible Chat Completions endpoint. Only the URL and model are saved. The key is cleared on leaving this page or changing the URL.';
+
+  @override
+  String get agentInvalid =>
+      'Check the model and key. Use HTTPS or local HTTP, without credentials or query parameters.';
+
+  @override
+  String get agentAccess =>
+      'Access denied. Check the API key and model permissions.';
+
+  @override
+  String get agentNetwork =>
+      'Request failed. Check the endpoint, model and network.';
+
+  @override
+  String get agentResponse => 'Invalid model response. No changes made.';
+
+  @override
+  String get agentStale => 'The profile or mode changed. Ask again.';
+
+  @override
+  String get agentYou => 'You';
+
+  @override
+  String get agentTimeout => 'The model timed out. Try again.';
+
+  @override
   String get rule => 'Rule';
 
   @override

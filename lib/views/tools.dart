@@ -6,6 +6,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/about.dart';
 import 'package:fl_clash/views/access.dart';
+import 'package:fl_clash/views/agent_routes.dart';
 import 'package:fl_clash/views/backup_and_restore.dart';
 import 'package:fl_clash/views/config/general.dart';
 import 'package:fl_clash/views/hotkey.dart';
@@ -84,6 +85,11 @@ class _ToolViewState extends ConsumerState<ToolsView> {
         if (system.isDesktop) const _HotkeyItem(),
         const _BackupItem(),
         const _GeneralItem(),
+        ListItem.open(
+          leading: const GlyphIcon(AppGlyphs.sparkle),
+          title: Text(context.appLocalizations.agentTitle),
+          widget: const AgentHome(),
+        ),
       ],
     );
   }

@@ -187,6 +187,16 @@ class Preferences {
     await sharedPreferencesIns?.setString(bootRecordKey, json.encode(record));
   }
 
+  Future<List<String>?> getAgentModel() async =>
+      (await _store.value)?.getStringList('agentModel');
+
+  Future<bool> saveAgentModel(String baseUrl, String model) async =>
+      await (await _store.value)?.setStringList('agentModel', [
+        baseUrl,
+        model,
+      ]) ??
+      false;
+
   Future<void> clearPreferences() async {
     final sharedPreferencesIns = await _store.value;
     await sharedPreferencesIns?.clear();

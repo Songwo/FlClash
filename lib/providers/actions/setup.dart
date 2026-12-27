@@ -704,6 +704,18 @@ class SetupAction extends _$SetupAction
     }
   }
 
+  Future<void> previewExtraRules(int profileId, List<Rule> rules) async {
+    ref.invalidate(setupStateProvider(profileId));
+    final current = await ref.read(setupStateProvider(profileId).future);
+    final recipe = await _profileBuilder.recipeOf(
+      setupState: current.copyWith(
+        addedRules: [...rules, ...current.addedRules],
+      ),
+      inputs: ref.read(configInputsProvider),
+    );
+    await _core.previewProfile(recipe);
+  }
+
   /// The whole config the profile's recipe makes, as the Core would run it.
   Future<String> getProfileWithId(int profileId) async {
     try {
