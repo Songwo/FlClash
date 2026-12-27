@@ -76,13 +76,20 @@ class _LiveBodyState extends ConsumerState<_LiveBody>
   FlowRoute? _selected;
   FlowKind? _filter;
   bool _paused = false;
-  bool _foreground = true;
 
   @override
   Duration get pollInterval => const Duration(milliseconds: 200);
 
   @override
-  bool get showsConnectionTraffic => widget.online && !_paused && _foreground;
+  bool pollsDuring(AppLifecycleState? state) =>
+      super.pollsDuring(state) ||
+      (system.isDesktop && state == AppLifecycleState.inactive);
+
+  @override
+  bool get canPoll => super.canPoll && widget.online && !_paused;
+
+  @override
+  bool get showsConnectionTraffic => canPoll;
 
   @override
   void dispose() {
@@ -98,11 +105,11 @@ class _LiveBodyState extends ConsumerState<_LiveBody>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final previous = canPoll;
     super.didChangeAppLifecycleState(state);
-    final front = state == AppLifecycleState.resumed;
-    if (front == _foreground) return;
-    setState(() => _foreground = front);
+    if (previous == canPoll) return;
     syncConnectionCounters();
+    setState(() {});
   }
 
   @override
@@ -202,7 +209,7 @@ class _LiveBodyState extends ConsumerState<_LiveBody>
                 lanes: _lanes,
                 selected: _selected,
                 onSelect: _choose,
-                paused: _paused || !_foreground,
+                paused: _paused || (widget.online && !canPoll),
                 active: widget.online,
                 filtered: _filter != null || widget.query.isNotEmpty,
               ),

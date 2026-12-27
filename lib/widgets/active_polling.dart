@@ -25,6 +25,10 @@ mixin ActivePollingMixin<T extends StatefulWidget>
 
   bool get pollOnStart => true;
 
+  @protected
+  bool pollsDuring(AppLifecycleState? state) =>
+      state == null || state == AppLifecycleState.resumed;
+
   Future<void> poll(PollGuard isCurrent);
 
   bool get canPoll => mounted && _isForeground && _isPageActive;
@@ -44,9 +48,7 @@ mixin ActivePollingMixin<T extends StatefulWidget>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    final lifecycleState = WidgetsBinding.instance.lifecycleState;
-    _isForeground =
-        lifecycleState == null || lifecycleState == AppLifecycleState.resumed;
+    _isForeground = pollsDuring(WidgetsBinding.instance.lifecycleState);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _syncPolling();
@@ -82,7 +84,7 @@ mixin ActivePollingMixin<T extends StatefulWidget>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    final isForeground = state == AppLifecycleState.resumed;
+    final isForeground = pollsDuring(state);
     if (_isForeground == isForeground) {
       return;
     }

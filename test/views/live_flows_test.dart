@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/connection/flow_canvas.dart';
 import 'package:fl_clash/models/models.dart';
@@ -76,6 +78,20 @@ FlowBoard _board(WidgetTester tester) =>
     tester.widget<FlowBoard>(find.byType(FlowBoard));
 
 void main() {
+  test(
+    'pulses stay in place through rate changes and wrap at the clock boundary',
+    () {
+      var pulse = const FlowPulse(3, .27);
+      for (final speed in [5, 4, 3, 5]) {
+        final before = pulse.at(.648);
+        pulse = pulse.retime(speed, .648);
+        expect(pulse.at(.648), closeTo(before, 1e-10));
+        expect(pulse.at(1), closeTo(pulse.at(0), 1e-10));
+        expect(pulse.at(.649), closeTo((before + speed * .001) % 1, 1e-10));
+      }
+    },
+  );
+
   testWidgets(
     'an offline page conceals the previous session and acquires no counters',
     (tester) async {
@@ -186,6 +202,31 @@ void main() {
     expect(_board(tester).lanes.any((f) => f.route.exit == 'Relay 7'), isTrue);
     expect(find.text('Auto → Relay 7'), findsOneWidget);
   });
+
+  testWidgets(
+    'a visible desktop window stays live without focus and stops when hidden',
+    (tester) async {
+      final c = await _show(tester, reduced: true);
+      final demand = c.read(connectionBookProvider).demand;
+      final lifecycle = tester.binding.handleAppLifecycleStateChanged;
+      addTearDown(() => lifecycle(AppLifecycleState.resumed));
+      lifecycle(AppLifecycleState.inactive);
+      c.read(requestsProvider.notifier).updateTraffic({
+        1: (upload: 50, download: 5100),
+      });
+      await tester.pump(const Duration(milliseconds: 230));
+      expect(demand.wanted, isTrue);
+      expect(_board(tester).snapshot.downRate, 5100);
+      lifecycle(AppLifecycleState.hidden);
+      expect(demand.wanted, isFalse);
+      lifecycle(AppLifecycleState.inactive);
+      lifecycle(AppLifecycleState.resumed);
+      await tester.pump(const Duration(milliseconds: 230));
+      expect(demand.wanted, isTrue);
+      expect(_board(tester).snapshot.downRate, 0);
+    },
+    skip: !(Platform.isWindows || Platform.isMacOS || Platform.isLinux),
+  );
 
   testWidgets(
     'small displays and large text stay readable with reduced motion',

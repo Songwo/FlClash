@@ -79,12 +79,24 @@ class _Wire {
   }
 }
 
+class FlowPulse {
+  const FlowPulse(this.cycles, this.offset);
+
+  final int cycles;
+  final double offset;
+
+  double at(double time) => (cycles * time + offset) % 1;
+
+  FlowPulse retime(int next, double time) =>
+      next == cycles ? this : FlowPulse(next, (at(time) - next * time) % 1);
+}
+
 typedef _Lane = ({
   Color color,
   bool dim,
   bool up,
   bool down,
-  int density,
+  FlowPulse pulse,
   _Wire wire,
 });
 
@@ -113,6 +125,7 @@ class _FlowCanvasState extends State<FlowCanvas>
     duration: const Duration(milliseconds: 3600),
   );
   var _enabled = false;
+  var _pulses = <FlowRoute, FlowPulse>{};
 
   @override
   void didChangeDependencies() {
@@ -132,6 +145,17 @@ class _FlowCanvasState extends State<FlowCanvas>
       widget.selected == null || widget.selected == f.route;
 
   void _sync() {
+    _pulses = {
+      for (final (index, flow) in widget.flows.indexed)
+        flow.route: (_pulses[flow.route] ?? FlowPulse(3, index * .177)).retime(
+          switch (flow.upRate + flow.downRate) {
+            > 1000000 => 5,
+            > 64000 => 4,
+            _ => 3,
+          },
+          _clock.value,
+        ),
+    };
     final animate =
         _enabled &&
         !widget.paused &&
@@ -159,11 +183,7 @@ class _FlowCanvasState extends State<FlowCanvas>
           dim: !_focus(flow),
           up: flow.upRate > 0 || flow.opened,
           down: flow.downRate > 0,
-          density: switch (flow.upRate + flow.downRate) {
-            > 1000000 => 3,
-            > 64000 => 2,
-            _ => 1,
-          },
+          pulse: _pulses[flow.route]!,
           wire: widget.geometry._wire(i),
         ),
     ];
@@ -270,10 +290,10 @@ class _Packets extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final ink = Paint();
-    for (final (i, lane) in lanes.indexed) {
+    for (final lane in lanes) {
       if (lane.dim || !(lane.up || lane.down)) continue;
-      final phase = clock.value * (lane.density + 2) + i * .177;
-      if (lane.up) _beam(canvas, ink, lane, phase % 1, false);
+      final phase = lane.pulse.at(clock.value);
+      if (lane.up) _beam(canvas, ink, lane, phase, false);
       if (lane.down) _beam(canvas, ink, lane, (phase + .36) % 1, true);
     }
     final t = (clock.value * 4) % 1;
@@ -286,14 +306,20 @@ class _Packets extends CustomPainter {
 
   void _beam(Canvas canvas, Paint ink, _Lane lane, double t, bool back) {
     final offset = Offset(0, back ? 1.65 : -1.65);
-    for (var n = 9; n >= 0; n--) {
+    Offset? tail;
+    ink.strokeCap = StrokeCap.round;
+    for (var n = 12; n >= 0; n--) {
       final position = t - n * .008;
       if (position < 0) continue;
       final point = lane.wire.point(back ? 1 - position : position) + offset;
-      final weight = 1 - n / 10;
-      ink.color = lane.color.withValues(alpha: weight * .85);
-      canvas.drawCircle(point, weight * 2.25, ink);
+      final weight = 1 - n / 13;
+      ink
+        ..strokeWidth = 1 + weight * 2
+        ..color = lane.color.withValues(alpha: weight * .92);
+      if (tail != null) canvas.drawLine(tail, point, ink);
+      tail = point;
       if (n != 0) continue;
+      canvas.drawCircle(point, 2.65, ink);
       ink.color = lane.color.withValues(alpha: .24);
       canvas.drawCircle(point, 5.5, ink);
       ink.color = const Color(0xfff1fcff);
