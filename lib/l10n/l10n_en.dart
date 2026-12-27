@@ -19,12 +19,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Processed locally, no API key needed. Enter up to 20 routes separated by commas or new lines. Tap the example to try it.';
 
   @override
-  String get agentRouteExample =>
-      'Douyin direct, TikTok via UK, example.com via US';
+  String get agentRouteExample => 'Douyin direct, TikTok via UK, Muse via US';
 
   @override
   String get agentReview =>
-      'New rules take priority. Verify each target. Region matches use group names only.';
+      'New rules take priority. Regions are inferred from group and node names. Verify the exit location.';
 
   @override
   String get agentIncomplete =>
@@ -34,7 +33,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentNoChange => 'These rules are already configured.';
 
   @override
-  String get agentSaved => 'Rules saved to this profile.';
+  String get agentSaved =>
+      'Saved and verified that the core loaded this profile.';
 
   @override
   String get agentCheckFailed =>
@@ -43,6 +43,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agentReloadFailed =>
       'Changes saved, but reloading failed. Check the profile before retrying.';
+
+  @override
+  String get agentRolledBack =>
+      'The changes did not take effect. Previous rules and mode restored.';
+
+  @override
+  String get agentRecoveryFailed =>
+      'New rules removed. Could not verify that the previous profile was reloaded. Check the core.';
+
+  @override
+  String get agentMcp => 'Receive drafts via MCP';
+
+  @override
+  String get agentMcpHelp =>
+      'Local clients can read a status summary, preview routes and send a draft. Share the token only with a trusted client. The server stops on leaving this page or after 10 minutes. You must confirm changes.';
+
+  @override
+  String get agentMcpCopy => 'Copy MCP configuration with token';
+
+  @override
+  String get agentMcpFailed =>
+      'Unable to start the local MCP server. Try again.';
+
+  @override
+  String get agentService => 'Service category';
 
   @override
   String get agentTitle => 'AI Agent';

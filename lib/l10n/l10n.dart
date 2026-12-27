@@ -126,13 +126,13 @@ abstract class AppLocalizations {
   /// No description provided for @agentRouteExample.
   ///
   /// In en, this message translates to:
-  /// **'Douyin direct, TikTok via UK, example.com via US'**
+  /// **'Douyin direct, TikTok via UK, Muse via US'**
   String get agentRouteExample;
 
   /// No description provided for @agentReview.
   ///
   /// In en, this message translates to:
-  /// **'New rules take priority. Verify each target. Region matches use group names only.'**
+  /// **'New rules take priority. Regions are inferred from group and node names. Verify the exit location.'**
   String get agentReview;
 
   /// No description provided for @agentIncomplete.
@@ -150,7 +150,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentSaved.
   ///
   /// In en, this message translates to:
-  /// **'Rules saved to this profile.'**
+  /// **'Saved and verified that the core loaded this profile.'**
   String get agentSaved;
 
   /// No description provided for @agentCheckFailed.
@@ -164,6 +164,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changes saved, but reloading failed. Check the profile before retrying.'**
   String get agentReloadFailed;
+
+  /// No description provided for @agentRolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The changes did not take effect. Previous rules and mode restored.'**
+  String get agentRolledBack;
+
+  /// No description provided for @agentRecoveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'New rules removed. Could not verify that the previous profile was reloaded. Check the core.'**
+  String get agentRecoveryFailed;
+
+  /// No description provided for @agentMcp.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive drafts via MCP'**
+  String get agentMcp;
+
+  /// No description provided for @agentMcpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Local clients can read a status summary, preview routes and send a draft. Share the token only with a trusted client. The server stops on leaving this page or after 10 minutes. You must confirm changes.'**
+  String get agentMcpHelp;
+
+  /// No description provided for @agentMcpCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy MCP configuration with token'**
+  String get agentMcpCopy;
+
+  /// No description provided for @agentMcpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to start the local MCP server. Try again.'**
+  String get agentMcpFailed;
+
+  /// No description provided for @agentService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service category'**
+  String get agentService;
 
   /// No description provided for @agentTitle.
   ///

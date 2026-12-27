@@ -19,12 +19,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Traitement local sans clé API. Jusqu’à 20 règles, séparées par des virgules ou des retours à la ligne. Touchez l’exemple.';
 
   @override
-  String get agentRouteExample =>
-      'Douyin → DIRECT, TikTok → UK, example.com → US';
+  String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';
 
   @override
   String get agentReview =>
-      'Les nouvelles règles sont prioritaires. La région dépend du nom du groupe. Vérifiez les cibles.';
+      'Les nouvelles règles sont prioritaires. La région est déduite des noms des groupes et des nœuds. Vérifiez la sortie.';
 
   @override
   String get agentIncomplete =>
@@ -34,7 +33,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get agentNoChange => 'Ces règles existent déjà.';
 
   @override
-  String get agentSaved => 'Règles enregistrées dans ce profil.';
+  String get agentSaved =>
+      'Profil enregistré et chargement confirmé par le noyau.';
 
   @override
   String get agentCheckFailed =>
@@ -43,6 +43,31 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get agentReloadFailed =>
       'Modifications enregistrées, mais rechargement impossible. Vérifiez le profil.';
+
+  @override
+  String get agentRolledBack =>
+      'Échec de l’application. Règles et mode précédents restaurés.';
+
+  @override
+  String get agentRecoveryFailed =>
+      'Règles ajoutées supprimées. Le rechargement du profil précédent reste à confirmer. Vérifiez le noyau.';
+
+  @override
+  String get agentMcp => 'Recevoir un brouillon via MCP';
+
+  @override
+  String get agentMcpHelp =>
+      'Les clients locaux peuvent consulter un résumé, prévisualiser des règles et envoyer un brouillon. Réservez le jeton aux clients de confiance. Le serveur s’arrête après 10 minutes ou en quittant la page. Toute modification doit être confirmée.';
+
+  @override
+  String get agentMcpCopy => 'Copier la configuration MCP avec le jeton';
+
+  @override
+  String get agentMcpFailed =>
+      'Impossible de démarrer le serveur MCP local. Réessayez.';
+
+  @override
+  String get agentService => 'Catégorie du service';
 
   @override
   String get agentTitle => 'Assistant IA';

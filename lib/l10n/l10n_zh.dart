@@ -18,10 +18,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agentRouteHelp => '本机解析，无需 API 密钥。每行一条或用逗号分隔，最多 20 条。点击示例即可试用。';
 
   @override
-  String get agentRouteExample => '抖音直连，TikTok 走英国，example.com 走美国';
+  String get agentRouteExample => '抖音直连，TikTok 走英国，Muse 走美国';
 
   @override
-  String get agentReview => '新增规则会排在现有规则前面。地区只按组名匹配，请核对每个目标。';
+  String get agentReview => '新增规则会优先匹配。地区根据组名或节点名推断，请核对实际出口。';
 
   @override
   String get agentIncomplete => '请检查语句、域名和目标。同一服务只能指定一次。';
@@ -30,13 +30,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agentNoChange => '这些规则已存在，无需重复添加。';
 
   @override
-  String get agentSaved => '已保存到当前配置。';
+  String get agentSaved => '已保存并确认内核加载了当前配置。';
 
   @override
   String get agentCheckFailed => '无法验证或保存规则，请检查内核和配置。';
 
   @override
   String get agentReloadFailed => '更改已保存，但重新加载失败。请检查配置后重试。';
+
+  @override
+  String get agentRolledBack => '新规则未能生效，已恢复原规则和模式。';
+
+  @override
+  String get agentRecoveryFailed => '已移除本次新增规则，但未能确认原配置已重新加载。请检查内核状态。';
+
+  @override
+  String get agentMcp => '接收外部助手草稿（MCP）';
+
+  @override
+  String get agentMcpHelp =>
+      '只允许本机客户端查看状态摘要、预览和提交分流草稿。请只向信任的客户端提供令牌。离开本页或 10 分钟后自动关闭，应用规则还需你确认。';
+
+  @override
+  String get agentMcpCopy => '复制 MCP 配置（含令牌）';
+
+  @override
+  String get agentMcpFailed => '无法启动本机 MCP 服务，请重试。';
+
+  @override
+  String get agentService => '服务分类';
 
   @override
   String get agentTitle => 'AI 助手';

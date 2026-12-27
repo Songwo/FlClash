@@ -14,6 +14,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'agent_settings.dart';
 
+AgentStatus readAgentStatus(WidgetRef ref) => AgentStatus(
+  profileId: ref.read(currentProfileProvider)?.id,
+  mode: ref.read(patchClashConfigProvider).mode,
+  core: ref.read(coreStatusProvider),
+  started: ref.read(isStartProvider),
+);
+
 class AgentView extends ConsumerStatefulWidget {
   const AgentView({super.key});
 
@@ -86,13 +93,6 @@ class _AgentViewState extends ConsumerState<AgentView> {
     _input.clear();
   }
 
-  AgentStatus _status() => AgentStatus(
-    profileId: ref.read(currentProfileProvider)?.id,
-    mode: ref.read(patchClashConfigProvider).mode,
-    core: ref.read(coreStatusProvider),
-    started: ref.read(isStartProvider),
-  );
-
   void _stop() {
     _request?.cancel();
     setState(() {
@@ -106,7 +106,7 @@ class _AgentViewState extends ConsumerState<AgentView> {
     final settings = _settings;
     final question = _input.text.trim();
     if (settings == null || _request != null || question.isEmpty) return;
-    final status = _status();
+    final status = readAgentStatus(ref);
     final request = AgentRequest();
     setState(() {
       _request = request;
@@ -151,7 +151,7 @@ class _AgentViewState extends ConsumerState<AgentView> {
   void _confirm(ModeProposal proposal) {
     if (_proposal != proposal) return;
     final reverse = proposal.confirm(
-      _status(),
+      readAgentStatus(ref),
       (mode) => ref.read(setupActionProvider.notifier).changeMode(mode),
     );
     setState(() {
@@ -308,7 +308,7 @@ class _AgentViewState extends ConsumerState<AgentView> {
       items: [
         ListItem(title: Text(routes.text)),
         FilledButton(
-          onPressed: () => Navigator.of(context).pop(routes.text),
+          onPressed: () => Navigator.of(context).pop(routes),
           child: Text(l.preview),
         ),
       ],

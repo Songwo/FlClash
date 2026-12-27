@@ -19,12 +19,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Обработка на устройстве без ключа API. До 20 правил через запятую или с новой строки. Нажмите на пример.';
 
   @override
-  String get agentRouteExample =>
-      'Douyin → DIRECT, TikTok → UK, example.com → US';
+  String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';
 
   @override
   String get agentReview =>
-      'Новые правила приоритетнее. Регион определяется по имени группы. Проверьте назначения.';
+      'Новые правила приоритетнее. Регион определяется по именам групп и узлов. Проверьте местоположение выхода.';
 
   @override
   String get agentIncomplete =>
@@ -34,7 +33,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get agentNoChange => 'Эти правила уже настроены.';
 
   @override
-  String get agentSaved => 'Правила сохранены в профиле.';
+  String get agentSaved => 'Профиль сохранён, загрузка в ядро подтверждена.';
 
   @override
   String get agentCheckFailed =>
@@ -43,6 +42,31 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get agentReloadFailed =>
       'Изменения сохранены, но перезагрузка не удалась. Проверьте профиль.';
+
+  @override
+  String get agentRolledBack =>
+      'Изменения не применились. Восстановлены прежние правила и режим.';
+
+  @override
+  String get agentRecoveryFailed =>
+      'Новые правила удалены. Не удалось подтвердить загрузку прежней конфигурации. Проверьте ядро.';
+
+  @override
+  String get agentMcp => 'Получить черновик через MCP';
+
+  @override
+  String get agentMcpHelp =>
+      'Локальный клиент может узнать состояние, проверить маршруты и отправить черновик. Передавайте токен только доверенным клиентам. Сервер остановится через 10 минут или при выходе со страницы. Для применения нужно ваше подтверждение.';
+
+  @override
+  String get agentMcpCopy => 'Скопировать настройки MCP с токеном';
+
+  @override
+  String get agentMcpFailed =>
+      'Не удалось запустить локальный сервер MCP. Повторите попытку.';
+
+  @override
+  String get agentService => 'Категория сервиса';
 
   @override
   String get agentTitle => 'ИИ-помощник';

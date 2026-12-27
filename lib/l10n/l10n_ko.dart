@@ -19,11 +19,11 @@ class AppLocalizationsKo extends AppLocalizations {
       'API 키 없이 기기에서 처리합니다. 쉼표나 줄바꿈으로 최대 20개까지 입력하세요. 예시를 눌러 보세요.';
 
   @override
-  String get agentRouteExample =>
-      'Douyin → DIRECT, TikTok → UK, example.com → US';
+  String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';
 
   @override
-  String get agentReview => '새 규칙이 우선합니다. 지역은 그룹 이름으로만 판단하므로 대상을 확인하세요.';
+  String get agentReview =>
+      '새 규칙이 우선합니다. 그룹과 노드 이름으로 지역을 추정하므로 실제 출구 위치를 확인하세요.';
 
   @override
   String get agentIncomplete => '형식, 도메인, 대상을 확인하세요. 같은 서비스를 중복 지정하지 마세요.';
@@ -32,13 +32,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agentNoChange => '이미 설정된 규칙입니다.';
 
   @override
-  String get agentSaved => '현재 프로필에 저장했습니다.';
+  String get agentSaved => '프로필을 저장하고 코어가 불러온 것을 확인했습니다.';
 
   @override
   String get agentCheckFailed => '규칙 검증 또는 저장 실패. 코어와 프로필을 확인하세요.';
 
   @override
   String get agentReloadFailed => '저장했지만 다시 로드하지 못했습니다. 프로필을 확인하세요.';
+
+  @override
+  String get agentRolledBack => '변경 사항이 적용되지 않아 이전 규칙과 모드를 복원했습니다.';
+
+  @override
+  String get agentRecoveryFailed =>
+      '새 규칙을 제거했지만 이전 설정을 다시 불러왔는지 확인할 수 없습니다. 코어를 확인하세요.';
+
+  @override
+  String get agentMcp => 'MCP로 초안 받기';
+
+  @override
+  String get agentMcpHelp =>
+      '로컬 클라이언트에서 상태 요약을 보고 경로를 미리 확인한 뒤 초안을 보낼 수 있습니다. 신뢰하는 클라이언트에만 토큰을 공유하세요. 10분 후 또는 페이지를 나가면 서버가 종료됩니다. 변경하려면 확인이 필요합니다.';
+
+  @override
+  String get agentMcpCopy => '토큰을 포함한 MCP 설정 복사';
+
+  @override
+  String get agentMcpFailed => '로컬 MCP 서버를 시작하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get agentService => '서비스 분류';
 
   @override
   String get agentTitle => 'AI 도우미';

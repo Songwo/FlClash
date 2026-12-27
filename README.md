@@ -8,7 +8,7 @@ A multi-platform proxy client based on the Concord core. Simple to use, open sou
 
 **English** · [简体中文](README_zh_CN.md)
 
-**Agent development branch** · Open Tools → AI Agent to preview local routing instructions such as `TikTok via UK, example.com via US`. Model chat is optional. The upstream downloads below do not include this feature. [使用说明](AGENT_zh_CN.md)
+**Agent development branch** · Open Tools → AI Agent to preview and confirm routing requests such as `Douyin direct, TikTok via UK, Muse via US`. Model chat and a local MCP draft receiver are optional. The upstream downloads below do not include this feature. [使用说明](AGENT_zh_CN.md)
 
 [![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)

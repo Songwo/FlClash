@@ -19,11 +19,11 @@ class AppLocalizationsJa extends AppLocalizations {
       '端末で処理します。API キーは不要です。改行かカンマで最大 20 件入力できます。例をタップして試せます。';
 
   @override
-  String get agentRouteExample =>
-      'Douyin → DIRECT, TikTok → UK, example.com → US';
+  String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';
 
   @override
-  String get agentReview => '新規ルールが優先されます。地域はグループ名で判定するため、各宛先を確認してください。';
+  String get agentReview =>
+      '新しいルールが優先されます。地域はグループ名やノード名から推定します。実際の接続先をご確認ください。';
 
   @override
   String get agentIncomplete => '構文、ドメイン、宛先を確認してください。同じサービスは一度だけ指定できます。';
@@ -32,13 +32,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agentNoChange => 'すでに設定されています。';
 
   @override
-  String get agentSaved => 'このプロファイルに保存しました。';
+  String get agentSaved => '設定を保存し、コアへの読み込みを確認しました。';
 
   @override
   String get agentCheckFailed => '検証または保存できません。コアとプロファイルを確認してください。';
 
   @override
   String get agentReloadFailed => '保存後に再読み込みできません。プロファイルを確認してください。';
+
+  @override
+  String get agentRolledBack => '変更を適用できなかったため、元のルールとモードに戻しました。';
+
+  @override
+  String get agentRecoveryFailed =>
+      '追加ルールを削除しましたが、元の設定の再読み込みを確認できません。コアの状態をご確認ください。';
+
+  @override
+  String get agentMcp => 'MCP で下書きを受信';
+
+  @override
+  String get agentMcpHelp =>
+      '端末内のクライアントは状態の概要を確認し、ルールをプレビューして下書きを送れます。信頼できるクライアントにのみトークンを渡してください。10 分後またはこの画面を離れると停止します。適用には確認が必要です。';
+
+  @override
+  String get agentMcpCopy => 'トークンを含む MCP 設定をコピー';
+
+  @override
+  String get agentMcpFailed => 'ローカル MCP サーバーを起動できません。再試行してください。';
+
+  @override
+  String get agentService => 'サービス分類';
 
   @override
   String get agentTitle => 'AI アシスタント';

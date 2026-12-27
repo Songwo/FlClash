@@ -8,7 +8,7 @@
 
 [English](README.md) · **简体中文**
 
-**Agent 开发分支** · 在「工具 → AI 助手」里输入「抖音直连，TikTok 走英国」，预览后确认即可。仅使用本地分流时无需模型密钥。下方上游下载包不含此功能。[查看使用说明](AGENT_zh_CN.md)
+**Agent 开发分支** · 在「工具 → AI 助手」里输入「抖音直连，TikTok 走英国，Muse 走美国」，预览后确认即可。本地分流无需密钥，也可以选择与模型对话或通过本机 MCP 接收草稿。下方上游下载包不含此功能。[查看使用说明](AGENT_zh_CN.md)
 
 [![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)

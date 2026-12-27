@@ -19,12 +19,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se procesa en el dispositivo sin clave API. Hasta 20 rutas separadas por comas o saltos de línea. Pulsa el ejemplo.';
 
   @override
-  String get agentRouteExample =>
-      'Douyin → DIRECT, TikTok → UK, example.com → US';
+  String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';
 
   @override
   String get agentReview =>
-      'Las reglas nuevas tienen prioridad. La región se deduce del nombre del grupo. Revisa los destinos.';
+      'Las reglas nuevas tienen prioridad. La región se deduce del nombre del grupo o nodo. Comprueba la salida.';
 
   @override
   String get agentIncomplete =>
@@ -34,7 +33,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get agentNoChange => 'Las reglas ya existen.';
 
   @override
-  String get agentSaved => 'Reglas guardadas en el perfil.';
+  String get agentSaved => 'Perfil guardado y carga confirmada por el núcleo.';
 
   @override
   String get agentCheckFailed =>
@@ -43,6 +42,31 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get agentReloadFailed =>
       'Cambios guardados, pero falló la recarga. Revisa el perfil.';
+
+  @override
+  String get agentRolledBack =>
+      'No se aplicaron los cambios. Se restauraron las reglas y el modo anteriores.';
+
+  @override
+  String get agentRecoveryFailed =>
+      'Se retiraron las reglas nuevas. No se pudo confirmar la recarga del perfil anterior. Comprueba el núcleo.';
+
+  @override
+  String get agentMcp => 'Recibir borradores por MCP';
+
+  @override
+  String get agentMcpHelp =>
+      'Los clientes locales pueden ver el estado, previsualizar rutas y enviar un borrador. Comparte el token solo con clientes de confianza. El servicio se cierra al salir o a los 10 minutos. Los cambios requieren confirmación.';
+
+  @override
+  String get agentMcpCopy => 'Copiar configuración MCP con token';
+
+  @override
+  String get agentMcpFailed =>
+      'No se pudo iniciar el servidor MCP local. Inténtalo de nuevo.';
+
+  @override
+  String get agentService => 'Categoría de servicio';
 
   @override
   String get agentTitle => 'Asistente de IA';
