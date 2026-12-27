@@ -2,6 +2,8 @@
 
 这是 Songwo 维护的实验分支 `feature/embedded-agent`，基于 FlClash 0.9.7。上游安装包和本仓库的 `main` 分支没有这个入口。若安装上游更新，助手入口可能消失。
 
+当前版本、历次提交及待验证事项见[开发进度](AGENT_PROGRESS_zh_CN.md)。
+
 Windows 便携包请解压到新目录。它可能与已安装版共用配置和单实例锁，试用前请先备份配置并退出其他版本。回到上游客户端前，如需移除新增规则，请在助手页撤销或在配置的规则列表中删除。
 
 ## Windows 上让 WireGuard 和 FlClash 共存
