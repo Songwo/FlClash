@@ -5533,4 +5533,69 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Не создан';
+
+  @override
+  String get guardTitle => 'Совместная работа';
+
+  @override
+  String get guardScan => 'Проверить';
+
+  @override
+  String get guardProtected => 'Обнаружено на этом ПК';
+
+  @override
+  String get guardReady => 'Можно работать с WireGuard';
+
+  @override
+  String get guardUnavailable =>
+      'Не удалось прочитать маршруты Windows. Повторите проверку.';
+
+  @override
+  String get guardMissing => 'Нет активных туннелей WireGuard';
+
+  @override
+  String get guardNoRoutes => 'У туннеля WireGuard нет доступных маршрутов';
+
+  @override
+  String get guardDefault =>
+      'Интернет уже идёт через WireGuard. FlClash подождёт.';
+
+  @override
+  String get guardCompeting =>
+      'Другой туннель обслуживает интернет. Проверьте его перед запуском.';
+
+  @override
+  String get guardAmbiguous =>
+      'У двух туннелей совпадает маршрут или конфликтуют зоны DNS';
+
+  @override
+  String get guardNested =>
+      'Если узкий туннель отключится, Windows может выбрать более широкую сеть.';
+
+  @override
+  String get guardDns =>
+      'WireGuard не сообщил DNS-суффикс. Проверьте собственные внутренние домены.';
+
+  @override
+  String get guardV6 =>
+      'Обнаружен маршрут IPv6 по умолчанию. Проверьте IPv6 в профиле.';
+
+  @override
+  String get guardHelp =>
+      'Включает режим правил и TUN, отключает системный прокси. Выключение отключает TUN. Запуск отдельно.';
+
+  @override
+  String get guardStopFirst => 'Сначала остановите FlClash.';
+
+  @override
+  String get guardPrivacy =>
+      'Проверка локальная, без чтения ключей. Обнаруженные маршруты и DNS исключены. Повторная проверка каждые 5 с.';
+
+  @override
+  String get guardRefused =>
+      'Запуск заблокирован. Проверьте WireGuard, другие туннели, режим правил и TUN.';
+
+  @override
+  String get guardChanged =>
+      'Сеть изменилась. Запрошена остановка FlClash. Проверьте параметры перед запуском.';
 }

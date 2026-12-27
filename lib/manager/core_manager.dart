@@ -13,6 +13,7 @@ import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/state.dart';
+import 'package:fl_clash/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/banner.dart';
@@ -38,6 +39,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
   var _shownSince = 0;
   bool _usageOn = false;
   Timer? _usageTimer;
+  Timer? _surveyTimer;
 
   static const _usageInterval = Duration(minutes: 1);
 
@@ -58,6 +60,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
       });
     });
     _watchEdits();
+    if (system.isWindows) _watchCoexistence();
     ref.listenManual(setupPatchProvider, (prev, next) {
       if (prev != next) {
         ref
@@ -274,6 +277,7 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
 
   @override
   void dispose() {
+    _surveyTimer?.cancel();
     _demand.removeListener(_syncConnectionCounters);
     unawaited(_crashes?.cancel());
     _closeFeeds();
@@ -388,6 +392,31 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
       if (prev != next) {
         ref.read(setupActionProvider.notifier).updateConfigDebounce();
       }
+    });
+  }
+
+  void _watchCoexistence() {
+    ref.listenManual(isStartProvider, (_, active) {
+      _surveyTimer?.cancel();
+      if (active && ref.read(smartCoexistenceProvider)) {
+        _surveyTimer = Timer.periodic(const Duration(seconds: 5), (_) {
+          if (ref.read(smartCoexistenceProvider)) {
+            unawaited(ref.read(networkSurveyProvider.notifier).refresh());
+          }
+        });
+      }
+    }, fireImmediately: true);
+    ref.listenManual(protectedNetworkProvider, (previous, next) {
+      if (previous == null || previous == next || !ref.read(isStartProvider)) {
+        return;
+      }
+      final setup = ref.read(setupActionProvider.notifier);
+      if (!setup.hasProtectedSession) return;
+      unawaited(globalState.safeRun(() => setup.setRunning(false)));
+      dialogs.showBanner(
+        currentAppLocalizations.guardChanged,
+        level: BannerLevel.error,
+      );
     });
   }
 

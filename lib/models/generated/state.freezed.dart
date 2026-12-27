@@ -5060,7 +5060,7 @@ $VpnOptionsCopyWith<$Res>? get vpnOptions {
 /// @nodoc
 mixin _$ConfigInputs {
 
- PatchClashConfig get patchConfig; bool get appendSystemDns; bool get bypassPrivateRoute; AuthenticationProps get authentication; Tailscale get tailscale;
+ PatchClashConfig get patchConfig; bool get appendSystemDns; bool get bypassPrivateRoute; NetworkGuard? get guard; AuthenticationProps get authentication; Tailscale get tailscale;
 /// Create a copy of ConfigInputs
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -5072,20 +5072,20 @@ $ConfigInputsCopyWith<ConfigInputs> get copyWith => _$ConfigInputsCopyWithImpl<C
 @override
 bool operator ==(Object other) {
   final _this = this as ConfigInputs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConfigInputs&&(identical(other.patchConfig, _this.patchConfig) || other.patchConfig == _this.patchConfig)&&(identical(other.appendSystemDns, _this.appendSystemDns) || other.appendSystemDns == _this.appendSystemDns)&&(identical(other.bypassPrivateRoute, _this.bypassPrivateRoute) || other.bypassPrivateRoute == _this.bypassPrivateRoute)&&(identical(other.authentication, _this.authentication) || other.authentication == _this.authentication)&&(identical(other.tailscale, _this.tailscale) || other.tailscale == _this.tailscale));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConfigInputs&&(identical(other.patchConfig, _this.patchConfig) || other.patchConfig == _this.patchConfig)&&(identical(other.appendSystemDns, _this.appendSystemDns) || other.appendSystemDns == _this.appendSystemDns)&&(identical(other.bypassPrivateRoute, _this.bypassPrivateRoute) || other.bypassPrivateRoute == _this.bypassPrivateRoute)&&(identical(other.guard, _this.guard) || other.guard == _this.guard)&&(identical(other.authentication, _this.authentication) || other.authentication == _this.authentication)&&(identical(other.tailscale, _this.tailscale) || other.tailscale == _this.tailscale));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ConfigInputs;
-  return Object.hash(runtimeType,_this.patchConfig,_this.appendSystemDns,_this.bypassPrivateRoute,_this.authentication,_this.tailscale);
+  return Object.hash(runtimeType,_this.patchConfig,_this.appendSystemDns,_this.bypassPrivateRoute,_this.guard,_this.authentication,_this.tailscale);
 }
 
 @override
 String toString() {
   final _this = this as ConfigInputs;
-  return 'ConfigInputs(patchConfig: ${_this.patchConfig}, appendSystemDns: ${_this.appendSystemDns}, bypassPrivateRoute: ${_this.bypassPrivateRoute}, authentication: ${_this.authentication}, tailscale: ${_this.tailscale})';
+  return 'ConfigInputs(patchConfig: ${_this.patchConfig}, appendSystemDns: ${_this.appendSystemDns}, bypassPrivateRoute: ${_this.bypassPrivateRoute}, guard: ${_this.guard}, authentication: ${_this.authentication}, tailscale: ${_this.tailscale})';
 }
 
 
@@ -5096,7 +5096,7 @@ abstract mixin class $ConfigInputsCopyWith<$Res>  {
   factory $ConfigInputsCopyWith(ConfigInputs value, $Res Function(ConfigInputs) _then) = _$ConfigInputsCopyWithImpl;
 @useResult
 $Res call({
- PatchClashConfig patchConfig, bool appendSystemDns, bool bypassPrivateRoute, AuthenticationProps authentication, Tailscale tailscale
+ PatchClashConfig patchConfig, bool appendSystemDns, bool bypassPrivateRoute, NetworkGuard? guard, AuthenticationProps authentication, Tailscale tailscale
 });
 
 
@@ -5113,12 +5113,13 @@ class _$ConfigInputsCopyWithImpl<$Res>
 
 /// Create a copy of ConfigInputs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? patchConfig = null,Object? appendSystemDns = null,Object? bypassPrivateRoute = null,Object? authentication = null,Object? tailscale = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? patchConfig = null,Object? appendSystemDns = null,Object? bypassPrivateRoute = null,Object? guard = freezed,Object? authentication = null,Object? tailscale = null,}) {
   return _then(ConfigInputs(
 patchConfig: null == patchConfig ? _self.patchConfig : patchConfig // ignore: cast_nullable_to_non_nullable
 as PatchClashConfig,appendSystemDns: null == appendSystemDns ? _self.appendSystemDns : appendSystemDns // ignore: cast_nullable_to_non_nullable
 as bool,bypassPrivateRoute: null == bypassPrivateRoute ? _self.bypassPrivateRoute : bypassPrivateRoute // ignore: cast_nullable_to_non_nullable
-as bool,authentication: null == authentication ? _self.authentication : authentication // ignore: cast_nullable_to_non_nullable
+as bool,guard: freezed == guard ? _self.guard : guard // ignore: cast_nullable_to_non_nullable
+as NetworkGuard?,authentication: null == authentication ? _self.authentication : authentication // ignore: cast_nullable_to_non_nullable
 as AuthenticationProps,tailscale: null == tailscale ? _self.tailscale : tailscale // ignore: cast_nullable_to_non_nullable
 as Tailscale,
   ));
@@ -5232,10 +5233,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  AuthenticationProps authentication,  Tailscale tailscale)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  NetworkGuard? guard,  AuthenticationProps authentication,  Tailscale tailscale)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConfigInputs() when $default != null:
-return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.authentication,_that.tailscale);case _:
+return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.guard,_that.authentication,_that.tailscale);case _:
   return orElse();
 
 }
@@ -5253,10 +5254,10 @@ return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  AuthenticationProps authentication,  Tailscale tailscale)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  NetworkGuard? guard,  AuthenticationProps authentication,  Tailscale tailscale)  $default,) {final _that = this;
 switch (_that) {
 case _ConfigInputs():
-return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.authentication,_that.tailscale);case _:
+return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.guard,_that.authentication,_that.tailscale);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -5273,10 +5274,10 @@ return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  AuthenticationProps authentication,  Tailscale tailscale)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PatchClashConfig patchConfig,  bool appendSystemDns,  bool bypassPrivateRoute,  NetworkGuard? guard,  AuthenticationProps authentication,  Tailscale tailscale)?  $default,) {final _that = this;
 switch (_that) {
 case _ConfigInputs() when $default != null:
-return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.authentication,_that.tailscale);case _:
+return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute,_that.guard,_that.authentication,_that.tailscale);case _:
   return null;
 
 }
@@ -5288,12 +5289,13 @@ return $default(_that.patchConfig,_that.appendSystemDns,_that.bypassPrivateRoute
 
 
 class _ConfigInputs implements ConfigInputs {
-  const _ConfigInputs({required this.patchConfig, required this.appendSystemDns, required this.bypassPrivateRoute, required this.authentication, required this.tailscale});
+  const _ConfigInputs({required this.patchConfig, required this.appendSystemDns, required this.bypassPrivateRoute, this.guard, required this.authentication, required this.tailscale});
   
 
 @override final  PatchClashConfig patchConfig;
 @override final  bool appendSystemDns;
 @override final  bool bypassPrivateRoute;
+@override final  NetworkGuard? guard;
 @override final  AuthenticationProps authentication;
 @override final  Tailscale tailscale;
 
@@ -5307,18 +5309,18 @@ _$ConfigInputsCopyWith<_ConfigInputs> get copyWith => __$ConfigInputsCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConfigInputs&&(identical(other.patchConfig, patchConfig) || other.patchConfig == patchConfig)&&(identical(other.appendSystemDns, appendSystemDns) || other.appendSystemDns == appendSystemDns)&&(identical(other.bypassPrivateRoute, bypassPrivateRoute) || other.bypassPrivateRoute == bypassPrivateRoute)&&(identical(other.authentication, authentication) || other.authentication == authentication)&&(identical(other.tailscale, tailscale) || other.tailscale == tailscale));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConfigInputs&&(identical(other.patchConfig, patchConfig) || other.patchConfig == patchConfig)&&(identical(other.appendSystemDns, appendSystemDns) || other.appendSystemDns == appendSystemDns)&&(identical(other.bypassPrivateRoute, bypassPrivateRoute) || other.bypassPrivateRoute == bypassPrivateRoute)&&(identical(other.guard, guard) || other.guard == guard)&&(identical(other.authentication, authentication) || other.authentication == authentication)&&(identical(other.tailscale, tailscale) || other.tailscale == tailscale));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,patchConfig,appendSystemDns,bypassPrivateRoute,authentication,tailscale);
+    return Object.hash(runtimeType,patchConfig,appendSystemDns,bypassPrivateRoute,guard,authentication,tailscale);
 }
 
 @override
 String toString() {
-    return 'ConfigInputs(patchConfig: $patchConfig, appendSystemDns: $appendSystemDns, bypassPrivateRoute: $bypassPrivateRoute, authentication: $authentication, tailscale: $tailscale)';
+    return 'ConfigInputs(patchConfig: $patchConfig, appendSystemDns: $appendSystemDns, bypassPrivateRoute: $bypassPrivateRoute, guard: $guard, authentication: $authentication, tailscale: $tailscale)';
 }
 
 
@@ -5329,7 +5331,7 @@ abstract mixin class _$ConfigInputsCopyWith<$Res> implements $ConfigInputsCopyWi
   factory _$ConfigInputsCopyWith(_ConfigInputs value, $Res Function(_ConfigInputs) _then) = __$ConfigInputsCopyWithImpl;
 @override @useResult
 $Res call({
- PatchClashConfig patchConfig, bool appendSystemDns, bool bypassPrivateRoute, AuthenticationProps authentication, Tailscale tailscale
+ PatchClashConfig patchConfig, bool appendSystemDns, bool bypassPrivateRoute, NetworkGuard? guard, AuthenticationProps authentication, Tailscale tailscale
 });
 
 
@@ -5346,12 +5348,13 @@ class __$ConfigInputsCopyWithImpl<$Res>
 
 /// Create a copy of ConfigInputs
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? patchConfig = null,Object? appendSystemDns = null,Object? bypassPrivateRoute = null,Object? authentication = null,Object? tailscale = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? patchConfig = null,Object? appendSystemDns = null,Object? bypassPrivateRoute = null,Object? guard = freezed,Object? authentication = null,Object? tailscale = null,}) {
   return _then(_ConfigInputs(
 patchConfig: null == patchConfig ? _self.patchConfig : patchConfig // ignore: cast_nullable_to_non_nullable
 as PatchClashConfig,appendSystemDns: null == appendSystemDns ? _self.appendSystemDns : appendSystemDns // ignore: cast_nullable_to_non_nullable
 as bool,bypassPrivateRoute: null == bypassPrivateRoute ? _self.bypassPrivateRoute : bypassPrivateRoute // ignore: cast_nullable_to_non_nullable
-as bool,authentication: null == authentication ? _self.authentication : authentication // ignore: cast_nullable_to_non_nullable
+as bool,guard: freezed == guard ? _self.guard : guard // ignore: cast_nullable_to_non_nullable
+as NetworkGuard?,authentication: null == authentication ? _self.authentication : authentication // ignore: cast_nullable_to_non_nullable
 as AuthenticationProps,tailscale: null == tailscale ? _self.tailscale : tailscale // ignore: cast_nullable_to_non_nullable
 as Tailscale,
   ));

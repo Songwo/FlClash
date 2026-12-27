@@ -1,3 +1,4 @@
+import 'package:fl_clash/common/network_guard.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:prism_ui/color.dart';
@@ -193,6 +194,7 @@ abstract class ConfigInputs with _$ConfigInputs {
     required PatchClashConfig patchConfig,
     required bool appendSystemDns,
     required bool bypassPrivateRoute,
+    NetworkGuard? guard,
     required AuthenticationProps authentication,
     required Tailscale tailscale,
   }) = _ConfigInputs;

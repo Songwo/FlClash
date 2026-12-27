@@ -5589,4 +5589,69 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Non généré';
+
+  @override
+  String get guardTitle => 'Cohabitation intelligente';
+
+  @override
+  String get guardScan => 'Actualiser';
+
+  @override
+  String get guardProtected => 'Détection sur ce PC';
+
+  @override
+  String get guardReady => 'Compatible avec WireGuard';
+
+  @override
+  String get guardUnavailable =>
+      'Impossible de lire les routes Windows. Réessayez.';
+
+  @override
+  String get guardMissing => 'Aucun tunnel WireGuard actif';
+
+  @override
+  String get guardNoRoutes => 'Un tunnel WireGuard n’a aucune route utilisable';
+
+  @override
+  String get guardDefault =>
+      'WireGuard gère Internet. FlClash reste en attente.';
+
+  @override
+  String get guardCompeting =>
+      'Un autre tunnel gère Internet. Vérifiez-le avant de démarrer.';
+
+  @override
+  String get guardAmbiguous =>
+      'Conflit de route ou de zone DNS entre deux tunnels';
+
+  @override
+  String get guardNested =>
+      'Si le tunnel le plus précis tombe, Windows peut utiliser le réseau plus large.';
+
+  @override
+  String get guardDns =>
+      'WireGuard ne fournit aucun suffixe DNS. Vérifiez les noms internes personnalisés.';
+
+  @override
+  String get guardV6 =>
+      'Route IPv6 par défaut détectée. Vérifiez le routage IPv6 du profil.';
+
+  @override
+  String get guardHelp =>
+      'Active les règles et le TUN et désactive le proxy système. Désactiver coupe le TUN. Démarrez séparément.';
+
+  @override
+  String get guardStopFirst => 'Arrêtez FlClash avant de changer ce réglage.';
+
+  @override
+  String get guardPrivacy =>
+      'Le contrôle reste local, sans lire les clés. Les routes et DNS détectés sont exclus et vérifiés toutes les 5 s en marche.';
+
+  @override
+  String get guardRefused =>
+      'Démarrage bloqué. Vérifiez WireGuard, les autres tunnels, les règles et le TUN.';
+
+  @override
+  String get guardChanged =>
+      'Réseau modifié. Arrêt de FlClash demandé. Vérifiez la cohabitation avant de redémarrer.';
 }

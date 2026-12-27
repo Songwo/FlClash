@@ -5366,4 +5366,61 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '생성되지 않음';
+
+  @override
+  String get guardTitle => '스마트 공존';
+
+  @override
+  String get guardScan => '다시 확인';
+
+  @override
+  String get guardProtected => '이 PC의 감지 결과';
+
+  @override
+  String get guardReady => 'WireGuard와 함께 사용 가능';
+
+  @override
+  String get guardUnavailable => 'Windows 경로를 읽을 수 없습니다. 다시 확인하세요.';
+
+  @override
+  String get guardMissing => '활성 WireGuard 터널 없음';
+
+  @override
+  String get guardNoRoutes => '사용 가능한 경로가 없는 터널이 있습니다';
+
+  @override
+  String get guardDefault => 'WireGuard가 인터넷을 담당합니다. FlClash는 대기합니다.';
+
+  @override
+  String get guardCompeting => '다른 터널이 인터넷을 사용 중입니다. 시작 전에 확인하세요.';
+
+  @override
+  String get guardAmbiguous => '두 터널의 경로나 DNS 영역이 충돌합니다';
+
+  @override
+  String get guardNested => '좁은 범위의 터널 연결이 끊기면 Windows가 넓은 범위의 터널을 선택할 수 있습니다.';
+
+  @override
+  String get guardDns => 'WireGuard DNS 접미사가 없습니다. 사용자 지정 내부 도메인을 확인하세요.';
+
+  @override
+  String get guardV6 => 'IPv6 기본 경로가 있습니다. 프로필의 IPv6 설정을 확인하세요.';
+
+  @override
+  String get guardHelp =>
+      '켜면 규칙 모드와 TUN이 선택되고 시스템 프록시가 꺼집니다. 끄면 TUN이 꺼집니다. 시작은 별도입니다.';
+
+  @override
+  String get guardStopFirst => '변경하기 전에 FlClash를 중지하세요.';
+
+  @override
+  String get guardPrivacy =>
+      '이 PC에서만 확인하며 키를 읽지 않습니다. 경로와 DNS 서버를 제외하고 실행 중 5초마다 확인합니다.';
+
+  @override
+  String get guardRefused =>
+      '시작을 차단했습니다. WireGuard, 다른 터널, 규칙 모드 및 TUN을 확인하세요.';
+
+  @override
+  String get guardChanged => '네트워크가 변경되어 중지를 요청했습니다. 재시작 전에 공존 설정을 확인하세요.';
 }

@@ -1,6 +1,49 @@
 part of '../state.dart';
 
 @riverpod
+bool smartCoexistence(Ref ref) =>
+    system.isWindows &&
+    ref.watch(networkSettingProvider.select((s) => s.smartCoexistence)) &&
+    !ref.watch(isDeveloperBuildProvider);
+
+typedef InspectNetwork = Future<NetworkGuard> Function(String device);
+
+@riverpod
+InspectNetwork inspectNetwork(Ref ref) => inspectWindowsNetwork;
+
+@Riverpod(keepAlive: true)
+class NetworkSurvey extends _$NetworkSurvey {
+  Future<NetworkGuard>? _reading;
+  String? _device;
+
+  @override
+  NetworkGuard? build() => null;
+
+  Future<NetworkGuard> refresh() {
+    final device = ref.read(patchClashConfigProvider).tun.device;
+    if (_device == device && _reading != null) return _reading!;
+    _device = device;
+    final probe = ref.read(inspectNetworkProvider);
+    final pending = Future.sync(
+      () => probe(device),
+    ).onError((Object _, StackTrace _) => const NetworkGuard.unavailable());
+    _reading = pending;
+    return pending.then((next) {
+      if (ref.mounted && identical(pending, _reading)) {
+        _reading = null;
+        if (state != next) state = next;
+      }
+      return next;
+    });
+  }
+}
+
+@riverpod
+NetworkGuard? protectedNetwork(Ref ref) => ref.watch(smartCoexistenceProvider)
+    ? ref.watch(networkSurveyProvider) ?? const NetworkGuard.unavailable()
+    : null;
+
+@riverpod
 ConfigPatch updateParams(Ref ref) {
   final authentication = ref.watch(
     networkSettingProvider.select((state) => state.authentication),
@@ -14,13 +57,16 @@ ConfigPatch updateParams(Ref ref) {
     appSettingProvider.select((state) => state.trafficStatistics),
   );
   final developerBuild = ref.watch(isDeveloperBuildProvider);
+  final guarded = ref.watch(protectedNetworkProvider);
   return ref.watch(
     patchClashConfigProvider.select(
       (state) => configPatchOf(
         effectiveConfigOf(
           state,
           trafficStatistics: trafficStatistics,
-          tunAllowed: !tunDisabled,
+          tunAllowed:
+              !tunDisabled &&
+              (guarded == null || (guarded.ready && state.mode == Mode.rule)),
           developerBuild: developerBuild,
         ),
         authentication: authentication.credentials,
@@ -66,6 +112,7 @@ ConfigInputs configInputs(Ref ref) {
     ),
   );
   return ConfigInputs(
+    guard: ref.watch(protectedNetworkProvider),
     patchConfig: ref.watch(patchClashConfigProvider),
     appendSystemDns: network.appendSystemDns,
     bypassPrivateRoute: network.bypassPrivateRoute,

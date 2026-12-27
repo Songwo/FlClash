@@ -5279,4 +5279,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get guardTitle => 'スマート共存';
+
+  @override
+  String get guardScan => '再検出';
+
+  @override
+  String get guardProtected => 'この PC で検出';
+
+  @override
+  String get guardReady => 'WireGuard と共存可能です';
+
+  @override
+  String get guardUnavailable => 'Windows の経路を読み取れません。再試行してください。';
+
+  @override
+  String get guardMissing => '有効な WireGuard トンネルがありません';
+
+  @override
+  String get guardNoRoutes => '利用可能な経路のないトンネルがあります';
+
+  @override
+  String get guardDefault => 'WireGuard が既定の経路です。FlClash は待機します。';
+
+  @override
+  String get guardCompeting => '別のトンネルがインターネットに使用中です。起動前に確認してください。';
+
+  @override
+  String get guardAmbiguous => '経路または DNS ゾーンが重複しています';
+
+  @override
+  String get guardNested => '狭い経路が切断されると、Windows はより広い経路を使う場合があります。';
+
+  @override
+  String get guardDns => 'WireGuard の DNS サフィックスがありません。社内ドメインを別途確認してください。';
+
+  @override
+  String get guardV6 => 'IPv6 の既定経路があります。プロファイルの IPv6 設定も確認してください。';
+
+  @override
+  String get guardHelp =>
+      '有効にするとルールモードと TUN を選び、システムプロキシを切ります。無効にすると TUN を切ります。起動は手動です。';
+
+  @override
+  String get guardStopFirst => '変更する前に FlClash を停止してください。';
+
+  @override
+  String get guardPrivacy =>
+      '端末内で検査し、鍵を読み取りません。検出した経路と DNS を除外し、実行中は 5 秒ごとに再確認します。';
+
+  @override
+  String get guardRefused =>
+      '起動を中止しました。共存設定で WireGuard、他のトンネル、ルールモードと TUN を確認してください。';
+
+  @override
+  String get guardChanged => 'ネットワークが変わり停止を要求しました。再起動前に共存設定を確認してください。';
 }

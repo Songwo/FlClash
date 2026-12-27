@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/network_guard.dart';
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
@@ -109,7 +110,11 @@ class SetupConfigApplier {
   ) => effectiveConfigOf(
     config,
     trafficStatistics: _ref.read(appSettingProvider).trafficStatistics,
-    tunAllowed: _admitsTun(session),
+    tunAllowed:
+        _admitsTun(session) &&
+        (_ref.read(protectedNetworkProvider) == null ||
+            (_ref.read(protectedNetworkProvider)!.ready &&
+                config.mode == Mode.rule)),
     developerBuild: _ref.read(isDeveloperBuildProvider),
   );
 
@@ -118,6 +123,16 @@ class SetupConfigApplier {
     return inputs.copyWith(
       patchConfig: effectivePatchConfig(inputs.patchConfig, session),
     );
+  }
+
+  bool guardInstalled(NetworkGuard guard) {
+    final applied = globalState.appliedConfig;
+    if (applied is! AppliedRunning || !guard.ready) return false;
+    final inputs = applied.built.inputs.$2;
+    return inputs.guard == guard &&
+        inputs.patchConfig.tun.enable &&
+        inputs.patchConfig.mode == Mode.rule &&
+        _pushedTo == _core().session;
   }
 
   Future<bool> inputsApplied() async {
@@ -389,17 +404,29 @@ class SetupConfigApplier {
     }
     final pushWatch = Stopwatch()..start();
     final inputs = _effectiveInputs(session);
+    final guard = inputs.guard;
+    if (guard != null &&
+        preloadInvoke != null &&
+        (!guard.ready || !inputs.patchConfig.tun.enable)) {
+      throw MessageException(currentAppLocalizations.guardRefused);
+    }
     // Recaptured so _start's catch can roll back after safeRun swallows it.
     (Object, StackTrace)? handoffFailure;
     // Rethrown once the progress ends, so it reaches the caller and not safeRun's banner.
     (Object, StackTrace)? prepareFailure;
-    var setupFailed = false;
+    // loadingRun may consume a failed refresh before the guarded handoff.
+    var setupFailed = guard != null && preloadInvoke != null;
     var profileFailed = false;
     AppliedConfig? unchanged;
     await globalState.loadingRun(
       () async {
         final build = await _build(profile, inputs);
         profileFailed = build is _Unbuilt;
+        if (_ref.read(protectedNetworkProvider) != guard ||
+            (guard != null && profileFailed)) {
+          setupFailed = true;
+          return;
+        }
         final CoreOptions options;
         final TailscaleInbound tailscaleInbound;
         final HostSettings host;
@@ -447,7 +474,7 @@ class SetupConfigApplier {
             host: host,
             session: session,
             keep: keep,
-            preloadInvoke: preloadInvoke,
+            preloadInvoke: guard == null ? preloadInvoke : null,
             onUpdated: onUpdated,
           );
         } catch (e, s) {
@@ -464,6 +491,14 @@ class SetupConfigApplier {
           _pushedOf(onceApplied, build, inputs, pushed.result),
           onUpdated: onUpdated,
         );
+        if (guard != null && preloadInvoke != null) {
+          try {
+            await preloadInvoke();
+            setupFailed = false;
+          } catch (error, stack) {
+            handoffFailure = (error, stack);
+          }
+        }
       },
       silence: true,
       tag: !silence ? LoadingTag.proxies : null,

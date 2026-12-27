@@ -5227,4 +5227,59 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => '未生成';
+
+  @override
+  String get guardTitle => '智能共存';
+
+  @override
+  String get guardScan => '重新检测';
+
+  @override
+  String get guardProtected => '本机检测结果';
+
+  @override
+  String get guardReady => '可以与 WireGuard 共存';
+
+  @override
+  String get guardUnavailable => '无法读取 Windows 路由，请重新检测。';
+
+  @override
+  String get guardMissing => '未发现运行中的 WireGuard 隧道';
+
+  @override
+  String get guardNoRoutes => '有 WireGuard 隧道缺少可用路由';
+
+  @override
+  String get guardDefault => 'WireGuard 已接管公网，FlClash 将暂缓接管。';
+
+  @override
+  String get guardCompeting => '另一个隧道正在接管公网。启动前请先处理冲突。';
+
+  @override
+  String get guardAmbiguous => '两个隧道声明了相同的路由或冲突的 DNS 域';
+
+  @override
+  String get guardNested => '存在嵌套网段。小网段隧道断开时，Windows 可能改走大网段隧道。';
+
+  @override
+  String get guardDns => 'WireGuard 未公布 DNS 域后缀。自定义内网域名仍需单独核对。';
+
+  @override
+  String get guardV6 => '检测到 IPv6 默认路由。请核对当前配置是否接管 IPv6。';
+
+  @override
+  String get guardHelp => '开启会选择规则模式和虚拟网卡，关闭 FlClash 系统代理。关闭共存会关闭虚拟网卡。仍需手动启动。';
+
+  @override
+  String get guardStopFirst => '请先停止 FlClash 再切换共存模式。';
+
+  @override
+  String get guardPrivacy =>
+      '只在本机检测，不读取 WireGuard 密钥。FlClash 将排除检测到的路由和 DNS 服务器，运行时每 5 秒复查。';
+
+  @override
+  String get guardRefused => '已阻止启动。请在智能共存中核对 WireGuard、其他隧道、规则模式和虚拟网卡。';
+
+  @override
+  String get guardChanged => '网络保护范围有变化，已请求停止 FlClash。请核对智能共存后再启动。';
 }

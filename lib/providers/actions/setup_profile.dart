@@ -69,6 +69,7 @@ class SetupProfileBuilder {
           patchConfig: inputs.patchConfig,
           overrides: setupState.overrides,
           bypassPrivateRoute: inputs.bypassPrivateRoute,
+          guard: inputs.guard,
           appendSystemDns: inputs.appendSystemDns,
           addedRules: setupState.addedRules,
           defaultUA: globalState.packageInfo.ua,

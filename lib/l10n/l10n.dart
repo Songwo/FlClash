@@ -9698,6 +9698,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not generated'**
   String get mitmTrustNotGenerated;
+
+  /// No description provided for @guardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart coexistence'**
+  String get guardTitle;
+
+  /// No description provided for @guardScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan'**
+  String get guardScan;
+
+  /// No description provided for @guardProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected on this PC'**
+  String get guardProtected;
+
+  /// No description provided for @guardReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to share with WireGuard'**
+  String get guardReady;
+
+  /// No description provided for @guardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot read Windows routes. Check again.'**
+  String get guardUnavailable;
+
+  /// No description provided for @guardMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No active WireGuard tunnel'**
+  String get guardMissing;
+
+  /// No description provided for @guardNoRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'A WireGuard tunnel has no usable routes'**
+  String get guardNoRoutes;
+
+  /// No description provided for @guardDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'WireGuard covers the internet. FlClash will wait.'**
+  String get guardDefault;
+
+  /// No description provided for @guardCompeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Another tunnel handles internet traffic. Check it before starting.'**
+  String get guardCompeting;
+
+  /// No description provided for @guardAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Two tunnels claim the same route or DNS zone'**
+  String get guardAmbiguous;
+
+  /// No description provided for @guardNested.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlapping subnets. If the narrower tunnel disconnects, Windows may choose the wider one.'**
+  String get guardNested;
+
+  /// No description provided for @guardDns.
+  ///
+  /// In en, this message translates to:
+  /// **'WireGuard did not advertise a DNS suffix. Verify custom internal names separately.'**
+  String get guardDns;
+
+  /// No description provided for @guardV6.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows has an IPv6 default route. Check that your profile also routes IPv6.'**
+  String get guardV6;
+
+  /// No description provided for @guardHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On selects Rule mode and TUN, and turns off the FlClash system proxy. Off disables TUN. Start separately.'**
+  String get guardHelp;
+
+  /// No description provided for @guardStopFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop FlClash before changing this setting.'**
+  String get guardStopFirst;
+
+  /// No description provided for @guardPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspection stays on this PC. No WireGuard keys are read. FlClash excludes detected routes and DNS servers, and checks every 5 seconds while running.'**
+  String get guardPrivacy;
+
+  /// No description provided for @guardRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Start blocked. Check WireGuard, other tunnels, Rule mode and TUN in Smart coexistence.'**
+  String get guardRefused;
+
+  /// No description provided for @guardChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The network changed. FlClash requested a stop. Review Smart coexistence before restarting.'**
+  String get guardChanged;
 }
 
 class _AppLocalizationsDelegate

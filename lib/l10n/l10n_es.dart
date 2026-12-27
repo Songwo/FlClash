@@ -5585,4 +5585,69 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'No generado';
+
+  @override
+  String get guardTitle => 'Coexistencia inteligente';
+
+  @override
+  String get guardScan => 'Volver a detectar';
+
+  @override
+  String get guardProtected => 'Detectado en este equipo';
+
+  @override
+  String get guardReady => 'Compatible con WireGuard';
+
+  @override
+  String get guardUnavailable =>
+      'No se pueden leer las rutas de Windows. Vuelve a intentarlo.';
+
+  @override
+  String get guardMissing => 'No hay túneles WireGuard activos';
+
+  @override
+  String get guardNoRoutes =>
+      'Un túnel de WireGuard no tiene rutas utilizables';
+
+  @override
+  String get guardDefault => 'WireGuard ya dirige Internet. FlClash esperará.';
+
+  @override
+  String get guardCompeting =>
+      'Otro túnel gestiona Internet. Revísalo antes de iniciar.';
+
+  @override
+  String get guardAmbiguous =>
+      'Dos túneles comparten una ruta o zona DNS en conflicto';
+
+  @override
+  String get guardNested =>
+      'Si cae el túnel más específico, Windows puede usar el más amplio.';
+
+  @override
+  String get guardDns =>
+      'WireGuard no anuncia sufijos DNS. Comprueba los nombres internos personalizados.';
+
+  @override
+  String get guardV6 =>
+      'Se detectó una ruta IPv6 predeterminada. Comprueba el perfil IPv6.';
+
+  @override
+  String get guardHelp =>
+      'Al activar se eligen reglas y TUN y se desactiva el proxy del sistema. Al desactivar se apaga TUN. Inicia por separado.';
+
+  @override
+  String get guardStopFirst => 'Detén FlClash antes de cambiar esta opción.';
+
+  @override
+  String get guardPrivacy =>
+      'La comprobación es local y no lee claves. Se excluyen rutas y DNS detectados y se revisan cada 5 s en ejecución.';
+
+  @override
+  String get guardRefused =>
+      'Inicio bloqueado. Comprueba WireGuard, otros túneles, el modo de reglas y TUN.';
+
+  @override
+  String get guardChanged =>
+      'La red cambió. Se solicitó detener FlClash. Revisa la coexistencia antes de reiniciar.';
 }

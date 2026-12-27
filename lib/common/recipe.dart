@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:fl_clash/common/mitm_module_file.dart';
 import 'package:fl_clash/common/mitm_network.dart';
+import 'package:fl_clash/common/network_guard.dart';
 import 'package:fl_clash/common/path.dart';
 import 'package:fl_clash/common/string.dart';
 import 'package:fl_clash/common/task.dart';
@@ -213,6 +214,7 @@ final class PatchInputs {
     required this.patchConfig,
     this.overrides = const ProfileOverrides(),
     this.bypassPrivateRoute = false,
+    this.guard,
     required this.appendSystemDns,
     this.os,
     this.addedRules = const [],
@@ -226,6 +228,7 @@ final class PatchInputs {
   final PatchClashConfig patchConfig;
   final ProfileOverrides overrides;
   final bool bypassPrivateRoute;
+  final NetworkGuard? guard;
   final bool appendSystemDns;
 
   /// `Platform.operatingSystem` of the Core the config is for; null is this one.
@@ -261,6 +264,51 @@ List<PatchEntry> recipePatchOf(PatchInputs data) {
     ..._dnsAndNtpEntries(data),
     ..._ruleEntries(data),
     ..._meshEntries(data),
+    if (os == 'windows' && data.guard != null) ..._guardEntries(data.guard!),
+  ];
+}
+
+Iterable<PatchEntry> _guardEntries(NetworkGuard guard) {
+  if (!guard.ready) {
+    return const [
+      PatchEntry.replace(['tun', 'enable'], false),
+    ];
+  }
+  final paths = {
+    ...privateRouteAddress,
+    ...guard.excluded,
+    for (final ip in guard.servers) '$ip/${ip.contains(':') ? 128 : 32}',
+  };
+  const system = ['system://'];
+  final policy = <String, Object?>{
+    for (final suffix in [
+      'local',
+      'lan',
+      'home.arpa',
+      'internal',
+      'in-addr.arpa',
+      'ip6.arpa',
+    ])
+      '+.$suffix': system,
+    for (final MapEntry(:key, :value) in guard.zones.entries)
+      '+.$key': value.isEmpty ? system : value,
+  };
+  // Concord always handles DNS sent to the virtual gateway. Physical DNS
+  // destinations must not be captured by any:53 or the strict WFP filters.
+  return [
+    PatchEntry.append(['tun', 'route-exclude-address'], paths.toList()),
+    const PatchEntry.replace(['tun', 'dns-hijack'], []),
+    const PatchEntry.replace(['tun', 'strict-route'], false),
+    const PatchEntry.replace(['dns', 'enhanced-mode'], 'redir-host'),
+    PatchEntry.merge(['dns', 'nameserver-policy'], policy),
+    PatchEntry.prepend(
+      ['rules'],
+      [
+        for (final zone in guard.zones.keys) 'DOMAIN-SUFFIX,$zone,DIRECT',
+        for (final path in paths)
+          '${path.contains(':') ? 'IP-CIDR6' : 'IP-CIDR'},$path,DIRECT,no-resolve',
+      ],
+    ),
   ];
 }
 

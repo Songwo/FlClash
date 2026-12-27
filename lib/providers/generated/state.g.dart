@@ -419,6 +419,181 @@ final class OverlayTopOffsetProvider
 
 String _$overlayTopOffsetHash() => r'65469afec2a8ea45bddf916c8e61c7d6cbfc3c85';
 
+@ProviderFor(smartCoexistence)
+final smartCoexistenceProvider = SmartCoexistenceProvider._();
+
+final class SmartCoexistenceProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  SmartCoexistenceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'smartCoexistenceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$smartCoexistenceHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return smartCoexistence(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$smartCoexistenceHash() => r'78bb08e708bd81063a9a134fa642e1daeebec6fa';
+
+@ProviderFor(inspectNetwork)
+final inspectNetworkProvider = InspectNetworkProvider._();
+
+final class InspectNetworkProvider
+    extends $FunctionalProvider<InspectNetwork, InspectNetwork, InspectNetwork>
+    with $Provider<InspectNetwork> {
+  InspectNetworkProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inspectNetworkProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$inspectNetworkHash();
+
+  @$internal
+  @override
+  $ProviderElement<InspectNetwork> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  InspectNetwork create(Ref ref) {
+    return inspectNetwork(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(InspectNetwork value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<InspectNetwork>(value),
+    );
+  }
+}
+
+String _$inspectNetworkHash() => r'25f41c36fc81ed5910ae2d7e467b635dba90d713';
+
+@ProviderFor(NetworkSurvey)
+final networkSurveyProvider = NetworkSurveyProvider._();
+
+final class NetworkSurveyProvider
+    extends $NotifierProvider<NetworkSurvey, NetworkGuard?> {
+  NetworkSurveyProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'networkSurveyProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$networkSurveyHash();
+
+  @$internal
+  @override
+  NetworkSurvey create() => NetworkSurvey();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NetworkGuard? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NetworkGuard?>(value),
+    );
+  }
+}
+
+String _$networkSurveyHash() => r'f90db0ad73124b3c01e0da436509f5fc78e1b368';
+
+abstract class _$NetworkSurvey extends $Notifier<NetworkGuard?> {
+  NetworkGuard? build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<NetworkGuard?, NetworkGuard?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<NetworkGuard?, NetworkGuard?>,
+              NetworkGuard?,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(protectedNetwork)
+final protectedNetworkProvider = ProtectedNetworkProvider._();
+
+final class ProtectedNetworkProvider
+    extends $FunctionalProvider<NetworkGuard?, NetworkGuard?, NetworkGuard?>
+    with $Provider<NetworkGuard?> {
+  ProtectedNetworkProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'protectedNetworkProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$protectedNetworkHash();
+
+  @$internal
+  @override
+  $ProviderElement<NetworkGuard?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  NetworkGuard? create(Ref ref) {
+    return protectedNetwork(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NetworkGuard? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NetworkGuard?>(value),
+    );
+  }
+}
+
+String _$protectedNetworkHash() => r'86d4e1c5533ffbcb754c89c645cea984c14752da';
+
 @ProviderFor(updateParams)
 final updateParamsProvider = UpdateParamsProvider._();
 
@@ -458,7 +633,7 @@ final class UpdateParamsProvider
   }
 }
 
-String _$updateParamsHash() => r'179001c2ee274b8c3daad51bd4664213705f5e98';
+String _$updateParamsHash() => r'b43901d463331be73504de1ba3f8a686e2395531';
 
 @ProviderFor(coreOptions)
 final coreOptionsProvider = CoreOptionsProvider._();
@@ -540,7 +715,7 @@ final class ConfigInputsProvider
   }
 }
 
-String _$configInputsHash() => r'08be0e5ac3b43ab403c4464c39746e7b1f4faf03';
+String _$configInputsHash() => r'e3c95e324622239d18e7a69b19c9db33c52872ee';
 
 @ProviderFor(setupPatch)
 final setupPatchProvider = SetupPatchProvider._();
@@ -2356,7 +2531,7 @@ final class ProxyStateProvider
   }
 }
 
-String _$proxyStateHash() => r'9d3d35d421564843613dbeece688731baae12b45';
+String _$proxyStateHash() => r'86355c96acb751de4072bce3b6ff72b1db197642';
 
 /// Watching the delay map instead would drop nodes one probe at a time, and
 /// reading it on any other rebuild would drop them whenever something
@@ -3545,16 +3720,14 @@ final class ProfileFamily extends $Family
   String toString() => r'profileProvider';
 }
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 @ProviderFor(sourcePreview)
 final sourcePreviewProvider = SourcePreviewFamily._();
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 final class SourcePreviewProvider
     extends
@@ -3564,9 +3737,8 @@ final class SourcePreviewProvider
           FutureOr<ProfilePreview?>
         >
     with $FutureModifier<ProfilePreview?>, $FutureProvider<ProfilePreview?> {
-  /// What a subscription or file profile's own source and script make, read
-  /// by the Core: the app's patch comes after and adds no outbound. Null for a
-  /// custom profile, whose groups are the app's own.
+  /// Null for a custom profile, whose groups are the app's own; the patch adds no
+  /// outbound, so the source recipe alone names them.
   SourcePreviewProvider._({
     required SourcePreviewFamily super.from,
     required int super.argument,
@@ -3613,9 +3785,8 @@ final class SourcePreviewProvider
 
 String _$sourcePreviewHash() => r'870071396b88e424e5015ec06b30a78daa77aa4f';
 
-/// What a subscription or file profile's own source and script make, read
-/// by the Core: the app's patch comes after and adds no outbound. Null for a
-/// custom profile, whose groups are the app's own.
+/// Null for a custom profile, whose groups are the app's own; the patch adds no
+/// outbound, so the source recipe alone names them.
 
 final class SourcePreviewFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<ProfilePreview?>, int> {
@@ -3628,9 +3799,8 @@ final class SourcePreviewFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// What a subscription or file profile's own source and script make, read
-  /// by the Core: the app's patch comes after and adds no outbound. Null for a
-  /// custom profile, whose groups are the app's own.
+  /// Null for a custom profile, whose groups are the app's own; the patch adds no
+  /// outbound, so the source recipe alone names them.
 
   SourcePreviewProvider call(int profileId) =>
       SourcePreviewProvider._(argument: profileId, from: this);

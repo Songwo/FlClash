@@ -5532,4 +5532,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmTrustNotGenerated => 'Not generated';
+
+  @override
+  String get guardTitle => 'Smart coexistence';
+
+  @override
+  String get guardScan => 'Rescan';
+
+  @override
+  String get guardProtected => 'Detected on this PC';
+
+  @override
+  String get guardReady => 'Ready to share with WireGuard';
+
+  @override
+  String get guardUnavailable => 'Cannot read Windows routes. Check again.';
+
+  @override
+  String get guardMissing => 'No active WireGuard tunnel';
+
+  @override
+  String get guardNoRoutes => 'A WireGuard tunnel has no usable routes';
+
+  @override
+  String get guardDefault =>
+      'WireGuard covers the internet. FlClash will wait.';
+
+  @override
+  String get guardCompeting =>
+      'Another tunnel handles internet traffic. Check it before starting.';
+
+  @override
+  String get guardAmbiguous => 'Two tunnels claim the same route or DNS zone';
+
+  @override
+  String get guardNested =>
+      'Overlapping subnets. If the narrower tunnel disconnects, Windows may choose the wider one.';
+
+  @override
+  String get guardDns =>
+      'WireGuard did not advertise a DNS suffix. Verify custom internal names separately.';
+
+  @override
+  String get guardV6 =>
+      'Windows has an IPv6 default route. Check that your profile also routes IPv6.';
+
+  @override
+  String get guardHelp =>
+      'On selects Rule mode and TUN, and turns off the FlClash system proxy. Off disables TUN. Start separately.';
+
+  @override
+  String get guardStopFirst => 'Stop FlClash before changing this setting.';
+
+  @override
+  String get guardPrivacy =>
+      'Inspection stays on this PC. No WireGuard keys are read. FlClash excludes detected routes and DNS servers, and checks every 5 seconds while running.';
+
+  @override
+  String get guardRefused =>
+      'Start blocked. Check WireGuard, other tunnels, Rule mode and TUN in Smart coexistence.';
+
+  @override
+  String get guardChanged =>
+      'The network changed. FlClash requested a stop. Review Smart coexistence before restarting.';
 }

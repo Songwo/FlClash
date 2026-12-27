@@ -15,6 +15,9 @@ mixin _SetupTunAuthorization on _$SetupAction {
 
   /// Claims a grant as it is published: by [restart], or by a fresh restart.
   Future<SetupAdmission> _admit(CoreRestart? restart) async {
+    if (ref.read(smartCoexistenceProvider)) {
+      await ref.read(networkSurveyProvider.notifier).refresh();
+    }
     Future<bool>? restarted;
     await requestAdmin(
       ref.read(patchClashConfigProvider).tun.enable,
@@ -119,7 +122,10 @@ mixin _SetupTunAuthorization on _$SetupAction {
   bool get tunNeedsAuthorization => system.isDesktop;
 
   bool _tunWanted(bool enableTun) =>
-      enableTun && tunNeedsAuthorization && !ref.read(isDeveloperBuildProvider);
+      enableTun &&
+      tunNeedsAuthorization &&
+      !ref.read(isDeveloperBuildProvider) &&
+      (ref.read(protectedNetworkProvider)?.ready ?? true);
 
   @visibleForTesting
   Future<TunGrant?> requestAdmin(

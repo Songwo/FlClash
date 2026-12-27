@@ -111,6 +111,15 @@ class SetupAction extends _$SetupAction
     Future<void> deliver() => _runs.listener.run(() async {
       if (!wanted()) return;
       final listen = run.running && !suspended;
+      if (listen && ref.read(smartCoexistenceProvider)) {
+        final next = await ref.read(networkSurveyProvider.notifier).refresh();
+        if (!wanted()) return;
+        if (!next.ready ||
+            !_applier.guardInstalled(next) ||
+            !ref.read(updateParamsProvider).tun!.enable) {
+          throw MessageException(currentAppLocalizations.guardRefused);
+        }
+      }
       await setListening(listen);
       if (listen) {
         run.phase = DispatchPhase.sent;
@@ -209,6 +218,25 @@ class SetupAction extends _$SetupAction
 
   bool get wantsRunning => ref.read(isStartProvider) || _resumeOnRestart;
 
+  bool get hasProtectedSession => _confirmedStart != null && _endsWithCore;
+
+  void setCoexistence(bool enabled) {
+    if (!system.isWindows ||
+        wantsRunning ||
+        _runs.preparing != null ||
+        ref.read(isDeveloperBuildProvider)) {
+      return;
+    }
+    ref
+        .read(networkSettingProvider.notifier)
+        .update(
+          (settings) =>
+              settings.copyWith(smartCoexistence: enabled, systemProxy: false),
+        );
+    if (enabled) changeMode(Mode.rule);
+    setTun(enabled);
+  }
+
   /// The lost session gets no stop; work begun for the old run stops counting.
   void onCoreLost() {
     if (!_endsWithCore || !_clock.running) return;
@@ -271,7 +299,9 @@ class SetupAction extends _$SetupAction
       task.target = request;
       return Future.value(true);
     }
-    if (initialize) return _initialize(_prepare(request));
+    if (initialize || ref.read(smartCoexistenceProvider)) {
+      return _initialize(_prepare(request));
+    }
     return _start(request);
   }
 
@@ -533,12 +563,16 @@ class SetupAction extends _$SetupAction
     }
     final sync = ref.read(coreStateSyncProvider);
     final token = sync.patchStarted();
+    final guard = ref.read(protectedNetworkProvider);
+    final config = _applier.effectivePatchConfig(
+      ref.read(patchClashConfigProvider),
+      session,
+    );
     final seq = await _core.updateConfig(
       configPatchOf(
-        _applier.effectivePatchConfig(
-          ref.read(patchClashConfigProvider),
-          session,
-        ),
+        guard != null && !_applier.guardInstalled(guard)
+            ? config.copyWith.tun(enable: false)
+            : config,
         authentication: ref
             .read(networkSettingProvider)
             .authentication
