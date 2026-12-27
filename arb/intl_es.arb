@@ -1609,9 +1609,9 @@
   "guardCompeting": "Otro túnel gestiona Internet. Revísalo antes de iniciar.",
   "guardAmbiguous": "Dos túneles comparten una ruta o zona DNS en conflicto",
   "guardNested": "Si cae el túnel más específico, Windows puede usar el más amplio.",
-  "guardDns": "WireGuard no anuncia sufijos DNS. Comprueba los nombres internos personalizados.",
-  "guardV6": "Se detectó una ruta IPv6 predeterminada. Comprueba el perfil IPv6.",
-  "guardHelp": "Al activar se eligen reglas y TUN y se desactiva el proxy del sistema. Al desactivar se apaga TUN. Inicia por separado.",
+  "guardDns": "Algunos túneles no indican sufijo DNS. Abre los detalles para añadir dominios internos a los túneles con DNS.",
+  "guardV6": "Se detectó una ruta pública IPv6 predeterminada. La coexistencia también enruta IPv6 en esta sesión.",
+  "guardHelp": "Activa el modo de reglas y TUN y desactiva el proxy del sistema. Al desactivar se restauran los tres ajustes. Inicia por separado.",
   "guardStopFirst": "Detén FlClash antes de cambiar esta opción.",
   "guardPrivacy": "La comprobación es local y no lee claves. Se excluyen rutas y DNS detectados y se revisan cada 5 s en ejecución.",
   "guardRefused": "Inicio bloqueado. Comprueba WireGuard, otros túneles, el modo de reglas y TUN.",
@@ -1629,5 +1629,9 @@
   "flowUnknown": "Salida desconocida",
   "flowEnded": "Finalizada",
   "flowProxy": "Proxy",
-  "flowScope": "Las velocidades y rutas cubren hasta 256 conexiones activas recientes y cierres recientes. El gráfico muestra hasta cinco rutas. El tráfico externo a FlClash, incluido WireGuard excluido, no es visible."
+  "flowScope": "Las velocidades y rutas cubren hasta 256 conexiones activas recientes y cierres recientes. El gráfico muestra hasta cinco rutas. El tráfico externo a FlClash, incluido WireGuard excluido, no es visible.",
+  "guardResolverMissing": "Falta el túnel o el DNS de una excepción. Conéctalo o borra la entrada.",
+  "guardZones": "Dominios internos e IP de los pares",
+  "guardZoneTip": "Opcional. Añade sufijos como corp.example para el DNS del túnel o IP de pares que deban evitar FlClash. Separa con espacios. Vacía para eliminar.",
+  "guardZoneError": "Indica hasta 32 sufijos o IP, sin puertos, máscaras ni comodines."
 }

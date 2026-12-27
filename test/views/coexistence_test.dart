@@ -67,10 +67,12 @@ void main() {
         ], device: device);
       });
       expect(find.textContaining('另一个隧道'), findsOneWidget);
+      expect(find.text('VPN'), findsNothing);
       expect(find.textContaining('10.0.0.53'), findsNothing);
       expect(container.read(protectedNetworkProvider), isNull);
       await tester.tap(find.text('展开'));
       await tester.pumpAndSettle();
+      expect(find.text('VPN'), findsOneWidget);
       expect(find.textContaining('10.0.0.53'), findsOneWidget);
       await tester.tap(find.text('重新检测'));
       await tester.pumpAndSettle();
@@ -88,6 +90,47 @@ void main() {
     },
   );
 
+  testWidgets('a user can add and clear a DNS suffix for one named tunnel', (
+    tester,
+  ) async {
+    final c = await _pump(
+      tester,
+      (device) async => NetworkGuard.inspect([_office], device: device),
+    );
+    await tester.tap(find.text('展开'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('编辑'));
+    await tester.tap(find.text('编辑'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(EditableText).last,
+      'https://wrong.example/',
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('通配符'), findsOneWidget);
+    await tester.enterText(
+      find.byType(EditableText).last,
+      ' OFFICE.EXAMPLE.  ',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(c.read(networkSurveyProvider)!.zones['office.example'], [
+      '10.0.0.53',
+    ]);
+    expect(c.read(networkSettingProvider).wireGuardExceptions, {
+      'Office demo': 'office.example',
+    });
+    expect(c.read(isStartProvider), isFalse);
+    await tester.ensureVisible(find.text('编辑'));
+    await tester.tap(find.text('编辑'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).last, '');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(c.read(networkSettingProvider).wireGuardExceptions, isEmpty);
+    expect(c.read(networkSurveyProvider)!.zones, isEmpty);
+  });
+
   testWidgets('arming selects only app preferences and never starts a tunnel', (
     tester,
   ) async {
@@ -97,6 +140,8 @@ void main() {
     );
     final enabled = container.listen(networkSettingProvider, (_, _) {});
     addTearDown(enabled.close);
+    container.read(setupActionProvider.notifier).changeMode(Mode.direct);
+    final prior = container.read(networkSettingProvider);
     expect(container.read(isStartProvider), isFalse);
     await tester.tap(find.byType(ConfigToggleItem));
     await tester.pumpAndSettle();
@@ -111,6 +156,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(protectedNetworkProvider), isNull);
     expect(container.read(patchClashConfigProvider).tun.enable, isFalse);
+    expect(container.read(patchClashConfigProvider).mode, Mode.direct);
+    expect(container.read(networkSettingProvider), prior);
   }, skip: !Platform.isWindows);
 
   test(

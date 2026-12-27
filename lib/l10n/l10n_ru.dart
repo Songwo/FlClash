@@ -5574,15 +5574,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get guardDns =>
-      'WireGuard не сообщил DNS-суффикс. Проверьте собственные внутренние домены.';
+      'Некоторые туннели не сообщают DNS-суффикс. Разверните сведения, чтобы добавить домены для туннелей с DNS.';
 
   @override
   String get guardV6 =>
-      'Обнаружен маршрут IPv6 по умолчанию. Проверьте IPv6 в профиле.';
+      'Обнаружен маршрут IPv6 по умолчанию. На время совместной работы включается маршрутизация IPv6.';
 
   @override
   String get guardHelp =>
-      'Включает режим правил и TUN, отключает системный прокси. Выключение отключает TUN. Запуск отдельно.';
+      'Включает режим правил и TUN, отключает системный прокси. При отключении все три настройки восстановятся. Запуск отдельно.';
 
   @override
   String get guardStopFirst => 'Сначала остановите FlClash.';
@@ -5641,4 +5641,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get flowScope =>
       'Скорость и пути для последних 256 активных и недавно закрытых подключений. На графике до пяти путей. Трафик вне FlClash, включая исключённые маршруты WireGuard, не виден.';
+
+  @override
+  String get guardResolverMissing =>
+      'Недоступен туннель или DNS для исключения. Подключите туннель или очистите запись.';
+
+  @override
+  String get guardZones => 'Внутренние домены и IP узлов';
+
+  @override
+  String get guardZoneTip =>
+      'Необязательно. Домены вида corp.example пойдут на DNS туннеля, а IP узлов обойдут FlClash. Разделяйте пробелами. Очистите поле для удаления.';
+
+  @override
+  String get guardZoneError =>
+      'Введите до 32 суффиксов или IP без портов, масок и подстановок.';
 }

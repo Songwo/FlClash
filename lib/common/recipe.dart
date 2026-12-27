@@ -296,6 +296,7 @@ Iterable<PatchEntry> _guardEntries(NetworkGuard guard) {
   // Concord always handles DNS sent to the virtual gateway. Physical DNS
   // destinations must not be captured by any:53 or the strict WFP filters.
   return [
+    const PatchEntry.replace(['tun', 'route-address'], []),
     PatchEntry.append(['tun', 'route-exclude-address'], paths.toList()),
     const PatchEntry.replace(['tun', 'dns-hijack'], []),
     const PatchEntry.replace(['tun', 'strict-route'], false),

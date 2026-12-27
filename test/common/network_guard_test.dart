@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:fl_clash/common/network_guard.dart';
 import 'package:fl_clash/common/recipe.dart';
+import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,6 +44,135 @@ List<PatchEntry> _patch(NetworkGuard? guard, {String os = 'windows'}) =>
 
 void main() {
   test(
+    'saved domains use the right tunnel and fail closed if its DNS is gone',
+    () {
+      final raw = _inspect([_wg, _wg2]);
+      expect(raw.unscoped, ['Lab']);
+      final report = raw.withExceptions({
+        'Team': 'team.example',
+        'Lab': 'Lab.Example.，engineering.example lab.example',
+      });
+      expect(report.ready, isTrue);
+      expect(report.unscoped, isEmpty);
+      expect(report.zones['dept.example'], ['10.0.0.53']);
+      expect(report.zones['team.example'], ['10.0.0.53']);
+      expect(report.zones['lab.example'], _wg2.dns);
+      expect(report.zones['engineering.example'], _wg2.dns);
+      expect(raw.zones.keys, ['dept.example']);
+      expect(
+        raw.withExceptions({'Lab': 'Dept.example'}).issue,
+        GuardIssue.ambiguous,
+      );
+      expect(
+        raw.withExceptions({'Away': 'away.example'}).issue,
+        GuardIssue.missingResolver,
+      );
+      expect(
+        _inspect([_wg]).withExceptions({'Lab': 'lab.example'}).ready,
+        isFalse,
+      );
+      expect(raw.withExceptions({'Lab': '*.co.uk'}).ready, isFalse);
+      expect(raw.withExceptions({}), same(raw));
+      final extra = raw.withExceptions({
+        'Lab': 'edge.example 198.51.100.7 2001:db8::70',
+      });
+      expect(
+        extra.excluded,
+        containsAll(['198.51.100.7/32', '2001:db8::70/128']),
+      );
+      expect(extra.zones['edge.example'], _wg2.dns);
+      expect(extra.zones.containsKey('198.51.100.7'), isFalse);
+    },
+  );
+
+  test('exceptions allow suffixes and individual peer addresses only', () {
+    expect(parseTunnelExceptions('  Lab.Example.,  lab.example ').domains, [
+      'lab.example',
+    ]);
+    expect(parseTunnelExceptions('   ').domains, isEmpty);
+    for (final text in [
+      'example',
+      '*',
+      '+.example.org',
+      '*.example.net',
+      'bad..example',
+      'not-ok-.test',
+      '0.0.0.0',
+      '::',
+      '192.0.2.0/24',
+      'fe80::1%8',
+      '192.0.2.8:51820',
+      'https://internal.example',
+      'a.example,REJECT',
+      List.generate(33, (i) => 'srv$i.example').join(' '),
+    ]) {
+      expect(
+        () => parseTunnelExceptions(text),
+        throwsFormatException,
+        reason: text,
+      );
+    }
+  });
+
+  test(
+    'previous preferences survive JSON and older backups keep coexistence off',
+    () {
+      final old = NetworkProps.fromJson({});
+      expect(old.smartCoexistence, isFalse);
+      expect(old.wireGuardExceptions, isEmpty);
+      expect(old.beforeCoexistence, isNull);
+      final saved = old.copyWith(
+        smartCoexistence: true,
+        systemProxy: false,
+        wireGuardExceptions: const {'Lab': 'corp.example'},
+        beforeCoexistence: (systemProxy: true, tun: true, mode: Mode.direct),
+      );
+      final decoded = jsonDecode(jsonEncode(saved)) as Map<String, Object?>;
+      expect(NetworkProps.fromJson(decoded), saved);
+    },
+  );
+
+  composedTest(
+    'private domains precede agent rules while preserving unrelated public DNS',
+    () async {
+      final policy = _inspect([
+        _wg,
+        _wg2,
+      ]).withExceptions({'Lab': 'company.example 198.51.100.77 2001:db8::88'});
+      final profile = await composedByCore({
+        'dns': {
+          'enable': true,
+          'nameserver': ['1.1.1.1'],
+          'nameserver-policy': {
+            '+.company.example': ['8.8.8.8'],
+            '+.outside.example': ['9.9.9.9'],
+          },
+        },
+        'rules': [
+          'DOMAIN-SUFFIX,tiktok.com,UK',
+          'DOMAIN-SUFFIX,douyin.com,DIRECT',
+          'MATCH,DIRECT',
+        ],
+        'proxies': [
+          {'name': 'UK', 'type': 'http', 'server': '192.0.2.7', 'port': 8080},
+        ],
+      }, _patch(policy));
+      final routes = (profile['tun'] as Map)['route-exclude-address'];
+      expect(routes, containsAll(['198.51.100.77/32', '2001:db8::88/128']));
+      final dns = (profile['dns'] as Map)['nameserver-policy'] as Map;
+      expect(dns['+.company.example'], _wg2.dns);
+      expect(dns['+.outside.example'], ['9.9.9.9']);
+      final rules = profile['rules'] as List;
+      expect(rules, contains('DOMAIN-SUFFIX,company.example,DIRECT'));
+      expect(rules.sublist(rules.length - 3), [
+        'DOMAIN-SUFFIX,tiktok.com,UK',
+        'DOMAIN-SUFFIX,douyin.com,DIRECT',
+        'MATCH,DIRECT',
+      ]);
+    },
+  );
+
+  test(
     'two nested private tunnels keep public IPv6 separate and omit OS placeholders',
     () {
       final guard = _inspect([_wg, _wg2, _lan]);
@@ -80,6 +212,7 @@ void main() {
         routes: ['0.0.0.0/0'],
       );
       expect(_inspect([_wg, external]).issue, GuardIssue.competing);
+      expect(_inspect([_wg, external]).competitors, ['Other']);
       expect(_inspect([_wg, own]).ready, isTrue);
       for (final route in ['::/0', '0.0.0.0/0', '128.0.0.0/1', '8000::/1']) {
         final wg = NetworkLink(
@@ -144,6 +277,7 @@ void main() {
         'tun': {
           'enable': true,
           'route-exclude-address': ['198.51.100.9/32'],
+          'route-address': ['203.0.113.0/24'],
           'strict-route': true,
           'dns-hijack': ['any:53'],
         },
@@ -161,6 +295,7 @@ void main() {
       final tun = profile['tun'] as Map;
       expect(tun['enable'], true);
       expect(tun['strict-route'], false);
+      expect(tun['route-address'], isEmpty);
       expect(tun['dns-hijack'], isEmpty);
       expect(
         tun['route-exclude-address'],

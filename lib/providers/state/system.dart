@@ -24,9 +24,14 @@ class NetworkSurvey extends _$NetworkSurvey {
     if (_device == device && _reading != null) return _reading!;
     _device = device;
     final probe = ref.read(inspectNetworkProvider);
-    final pending = Future.sync(
-      () => probe(device),
-    ).onError((Object _, StackTrace _) => const NetworkGuard.unavailable());
+    final pending = Future.sync(() => probe(device))
+        .then((survey) {
+          if (!ref.mounted) return const NetworkGuard.unavailable();
+          return survey.withExceptions(
+            ref.read(networkSettingProvider).wireGuardExceptions,
+          );
+        })
+        .onError((Object _, StackTrace _) => const NetworkGuard.unavailable());
     _reading = pending;
     return pending.then((next) {
       if (ref.mounted && identical(pending, _reading)) {
@@ -64,9 +69,8 @@ ConfigPatch updateParams(Ref ref) {
         effectiveConfigOf(
           state,
           trafficStatistics: trafficStatistics,
-          tunAllowed:
-              !tunDisabled &&
-              (guarded == null || (guarded.ready && state.mode == Mode.rule)),
+          tunAllowed: !tunDisabled,
+          guard: guarded,
           developerBuild: developerBuild,
         ),
         authentication: authentication.credentials,

@@ -1814,9 +1814,9 @@
   "guardCompeting": "Another tunnel handles internet traffic. Check it before starting.",
   "guardAmbiguous": "Two tunnels claim the same route or DNS zone",
   "guardNested": "Overlapping subnets. If the narrower tunnel disconnects, Windows may choose the wider one.",
-  "guardDns": "WireGuard did not advertise a DNS suffix. Verify custom internal names separately.",
-  "guardV6": "Windows has an IPv6 default route. Check that your profile also routes IPv6.",
-  "guardHelp": "On selects Rule mode and TUN, and turns off the FlClash system proxy. Off disables TUN. Start separately.",
+  "guardDns": "Some tunnels do not report a DNS suffix. Expand the details to add internal domains for tunnels with DNS.",
+  "guardV6": "A public IPv6 default route was detected. Coexistence enables IPv6 routing for this session.",
+  "guardHelp": "Enabling selects Rule mode and TUN and disables the FlClash system proxy. Disabling restores those three settings. Start separately.",
   "guardStopFirst": "Stop FlClash before changing this setting.",
   "guardPrivacy": "Inspection stays on this PC. No WireGuard keys are read. FlClash excludes detected routes and DNS servers, and checks every 5 seconds while running.",
   "guardRefused": "Start blocked. Check WireGuard, other tunnels, Rule mode and TUN in Smart coexistence.",
@@ -1834,5 +1834,9 @@
   "flowUnknown": "Unknown exit",
   "flowEnded": "Closed",
   "flowProxy": "Proxied",
-  "flowScope": "Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible."
+  "flowScope": "Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible.",
+  "guardResolverMissing": "A saved exception needs a tunnel or DNS that is offline. Reconnect it or clear that entry.",
+  "guardZones": "Private domains and peer IPs",
+  "guardZoneTip": "Optional. Add a suffix like corp.example for this tunnel’s DNS or a peer IP to keep its transport outside FlClash. Separate entries with spaces. Clear to remove.",
+  "guardZoneError": "Enter up to 32 domain suffixes or IPs. Omit ports, masks and wildcards."
 }

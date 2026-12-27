@@ -5314,14 +5314,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardNested => '狭い経路が切断されると、Windows はより広い経路を使う場合があります。';
 
   @override
-  String get guardDns => 'WireGuard の DNS サフィックスがありません。社内ドメインを別途確認してください。';
+  String get guardDns =>
+      'DNS サフィックスを通知しないトンネルがあります。詳細で DNS があるトンネルに社内ドメインを追加できます。';
 
   @override
-  String get guardV6 => 'IPv6 の既定経路があります。プロファイルの IPv6 設定も確認してください。';
+  String get guardV6 => 'IPv6 のデフォルトルートを検出しました。共存中は IPv6 も振り分けます。';
 
   @override
   String get guardHelp =>
-      '有効にするとルールモードと TUN を選び、システムプロキシを切ります。無効にすると TUN を切ります。起動は手動です。';
+      '有効にするとルールモードと TUN を選び、システムプロキシを切ります。無効にすると3項目を元に戻します。起動は手動です。';
 
   @override
   String get guardStopFirst => '変更する前に FlClash を停止してください。';
@@ -5379,4 +5380,17 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get flowScope =>
       '直近の最大 256 件の有効な接続と終了直後の通信を集計し、図に最大 5 経路を表示します。除外した WireGuard など FlClash 外の通信は表示されません。';
+
+  @override
+  String get guardResolverMissing => '例外に必要なトンネルか DNS がありません。再接続するか項目を消してください。';
+
+  @override
+  String get guardZones => '社内ドメインとピア IP';
+
+  @override
+  String get guardZoneTip =>
+      '任意。corp.example などの接尾辞はそのトンネルの DNS で解決します。ピア IP は FlClash を経由しません。空白で区切り、空欄で削除します。';
+
+  @override
+  String get guardZoneError => '接尾辞または IP を32件まで入力します。ポート、マスク、ワイルドカードは使えません。';
 }

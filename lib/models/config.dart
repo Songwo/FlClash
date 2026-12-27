@@ -514,6 +514,8 @@ abstract class NetworkProps with _$NetworkProps {
     @Default(defaultPacScript) String pacScript,
     @Default(true) bool bypassPrivateRoute,
     @Default(false) bool smartCoexistence,
+    ({bool systemProxy, bool tun, Mode mode})? beforeCoexistence,
+    @Default(<String, String>{}) Map<String, String> wireGuardExceptions,
     @Default(false) bool appendSystemDns,
     @Default(defaultAuthenticationProps) AuthenticationProps authentication,
   }) = _NetworkProps;

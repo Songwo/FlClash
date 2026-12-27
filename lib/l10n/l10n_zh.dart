@@ -5262,13 +5262,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardNested => '存在嵌套网段。小网段隧道断开时，Windows 可能改走大网段隧道。';
 
   @override
-  String get guardDns => 'WireGuard 未公布 DNS 域后缀。自定义内网域名仍需单独核对。';
+  String get guardDns => '部分隧道未公布 DNS 后缀。展开后可为有 DNS 的隧道补充内网域名。';
 
   @override
-  String get guardV6 => '检测到 IPv6 默认路由。请核对当前配置是否接管 IPv6。';
+  String get guardV6 => '检测到公网 IPv6 默认路由。共存时将同时分流 IPv6，不改订阅。';
 
   @override
-  String get guardHelp => '开启会选择规则模式和虚拟网卡，关闭 FlClash 系统代理。关闭共存会关闭虚拟网卡。仍需手动启动。';
+  String get guardHelp =>
+      '开启后使用规则模式和虚拟网卡，关闭 FlClash 系统代理。退出共存会恢复这三项设置。启动仍需手动操作。';
 
   @override
   String get guardStopFirst => '请先停止 FlClash 再切换共存模式。';
@@ -5325,4 +5326,17 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get flowScope =>
       '速率和路径按最近 256 条活跃连接及刚结束的连接统计，图中最多显示 5 条路径。绕过 FlClash 的流量（含已排除的 WireGuard 内网）不可见。';
+
+  @override
+  String get guardResolverMissing => '已保存的例外缺少对应的隧道或 DNS。请连接该隧道或清除该项。';
+
+  @override
+  String get guardZones => '内网域名与隧道服务器 IP';
+
+  @override
+  String get guardZoneTip =>
+      '可选。填写 corp.example 这类后缀，由对应隧道的 DNS 解析。也可填隧道服务器 IP，让它绕过 FlClash。多项用空格分隔，清空即可移除。';
+
+  @override
+  String get guardZoneError => '请填写最多 32 个域名后缀或 IP，不含端口、掩码和通配符。';
 }

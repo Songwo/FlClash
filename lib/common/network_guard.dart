@@ -9,6 +9,7 @@ enum GuardIssue {
   fullTunnel,
   competing,
   ambiguous,
+  missingResolver,
 }
 
 class NetworkLink {
@@ -109,13 +110,46 @@ List<String> _validDns(Iterable<String> values) {
   return result.toList();
 }
 
+typedef TunnelExceptions = ({List<String> domains, List<String> hosts});
+
+TunnelExceptions parseTunnelExceptions(String raw) {
+  final domains = <String>{};
+  final hosts = <String>{};
+  for (final token in raw.split(RegExp(r'[,，\s]+'))) {
+    if (token.isEmpty) continue;
+    final ip = InternetAddress.tryParse(token);
+    if (ip != null) {
+      if (token.contains('%') ||
+          ip.address == '::' ||
+          ip.address == '0.0.0.0' ||
+          _Range(ip, 0).local) {
+        throw const FormatException();
+      }
+      hosts.add(ip.address);
+    } else {
+      final zone = _domain(token);
+      if (zone == null ||
+          !zone.contains('.') ||
+          !RegExp(r'[a-z]').hasMatch(zone.split('.').last)) {
+        throw const FormatException();
+      }
+      domains.add(zone);
+    }
+    if (domains.length + hosts.length > 32) throw const FormatException();
+  }
+  return (domains: domains.toList(), hosts: hosts.toList());
+}
+
 class NetworkGuard {
   const NetworkGuard._({
     this.issue,
     this.tunnels = const [],
+    this.competitors = const [],
     this.excluded = const [],
     this.servers = const [],
     this.zones = const {},
+    this.resolvers = const {},
+    this.unscoped = const [],
     this.nested = false,
     this.publicV6 = false,
   });
@@ -124,13 +158,64 @@ class NetworkGuard {
 
   final GuardIssue? issue;
   final List<String> tunnels;
+  final List<String> competitors;
   final List<String> excluded;
   final List<String> servers;
   final Map<String, List<String>> zones;
+  final Map<String, List<String>> resolvers;
+  final List<String> unscoped;
   final bool nested;
   final bool publicV6;
 
   bool get ready => issue == null;
+
+  NetworkGuard withExceptions(Map<String, String> saved) {
+    if (saved.isEmpty) return this;
+    final policy = {...zones};
+    final paths = {...excluded};
+    final missing = [...unscoped];
+    var problem = issue;
+    for (final MapEntry(:key, :value) in saved.entries) {
+      final targets = resolvers[key];
+      if (targets == null) {
+        problem ??= GuardIssue.missingResolver;
+        continue;
+      }
+      try {
+        final extra = parseTunnelExceptions(value);
+        for (final host in extra.hosts) {
+          paths.add('$host/${host.contains(':') ? 128 : 32}');
+        }
+        if (targets.isEmpty && extra.domains.isNotEmpty) {
+          problem ??= GuardIssue.missingResolver;
+          continue;
+        }
+        for (final zone in extra.domains) {
+          if (policy.containsKey(zone) &&
+              !const ListEquality<String>().equals(policy[zone], targets)) {
+            problem ??= GuardIssue.ambiguous;
+            continue;
+          }
+          policy[zone] = targets;
+          missing.remove(key);
+        }
+      } on FormatException {
+        problem ??= GuardIssue.unavailable;
+      }
+    }
+    return NetworkGuard._(
+      issue: problem,
+      tunnels: tunnels,
+      competitors: competitors,
+      excluded: List.unmodifiable(paths.toList()..sort()),
+      servers: servers,
+      zones: Map.unmodifiable(policy),
+      resolvers: resolvers,
+      unscoped: List.unmodifiable(missing),
+      nested: nested,
+      publicV6: publicV6,
+    );
+  }
 
   factory NetworkGuard.inspect(
     Iterable<NetworkLink> links, {
@@ -147,9 +232,12 @@ class NetworkGuard {
 
   static NetworkGuard _inspect(Iterable<NetworkLink> links, String device) {
     final tunnels = <String>[];
+    final competitors = <String>[];
     final excluded = <String>{};
     final servers = <String>{};
     final zones = <String, List<String>>{};
+    final resolvers = <String, List<String>>{};
+    final unscoped = <String>[];
     final seen = <(_Range, String)>[];
     var nested = false;
     var publicV6 = false;
@@ -169,6 +257,7 @@ class NetworkGuard {
         if (link.wireGuard) {
           issue = GuardIssue.fullTunnel;
         } else if (link.virtual) {
+          competitors.add(link.name);
           issue ??= GuardIssue.competing;
         } else {
           publicV6 |= ranges.any(
@@ -201,7 +290,8 @@ class NetworkGuard {
         seen.add((range, link.name));
         excluded.add(range.cidr);
       }
-      final dns = _validDns(link.dns);
+      final dns = List<String>.unmodifiable(_validDns(link.dns));
+      resolvers[link.name] = dns;
       servers.addAll(dns);
       final zone = _domain(link.suffix);
       if (zone != null) {
@@ -210,15 +300,20 @@ class NetworkGuard {
           issue ??= GuardIssue.ambiguous;
         }
         zones[zone] = dns;
+      } else {
+        unscoped.add(link.name);
       }
     }
     if (tunnels.isEmpty) issue ??= GuardIssue.noTunnel;
     return NetworkGuard._(
       issue: issue,
       tunnels: List.unmodifiable(tunnels),
+      competitors: List.unmodifiable(competitors),
       excluded: List.unmodifiable(excluded.toList()..sort()),
       servers: List.unmodifiable(servers),
       zones: Map.unmodifiable(zones),
+      resolvers: Map.unmodifiable(resolvers),
+      unscoped: List.unmodifiable(unscoped),
       nested: nested,
       publicV6: publicV6,
     );
@@ -233,8 +328,11 @@ class NetworkGuard {
       nested == other.nested &&
       publicV6 == other.publicV6 &&
       _eq.equals(tunnels, other.tunnels) &&
+      _eq.equals(competitors, other.competitors) &&
       _eq.equals(excluded, other.excluded) &&
       _eq.equals(servers, other.servers) &&
+      _eq.equals(resolvers, other.resolvers) &&
+      _eq.equals(unscoped, other.unscoped) &&
       _eq.equals(zones, other.zones);
 
   @override
@@ -243,8 +341,11 @@ class NetworkGuard {
     nested,
     publicV6,
     _eq.hash(tunnels),
+    _eq.hash(competitors),
     _eq.hash(excluded),
     _eq.hash(servers),
+    _eq.hash(resolvers),
+    _eq.hash(unscoped),
     _eq.hash(zones),
   );
 }

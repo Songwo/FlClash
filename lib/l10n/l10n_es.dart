@@ -5626,15 +5626,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardDns =>
-      'WireGuard no anuncia sufijos DNS. Comprueba los nombres internos personalizados.';
+      'Algunos túneles no indican sufijo DNS. Abre los detalles para añadir dominios internos a los túneles con DNS.';
 
   @override
   String get guardV6 =>
-      'Se detectó una ruta IPv6 predeterminada. Comprueba el perfil IPv6.';
+      'Se detectó una ruta pública IPv6 predeterminada. La coexistencia también enruta IPv6 en esta sesión.';
 
   @override
   String get guardHelp =>
-      'Al activar se eligen reglas y TUN y se desactiva el proxy del sistema. Al desactivar se apaga TUN. Inicia por separado.';
+      'Activa el modo de reglas y TUN y desactiva el proxy del sistema. Al desactivar se restauran los tres ajustes. Inicia por separado.';
 
   @override
   String get guardStopFirst => 'Detén FlClash antes de cambiar esta opción.';
@@ -5693,4 +5693,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get flowScope =>
       'Las velocidades y rutas cubren hasta 256 conexiones activas recientes y cierres recientes. El gráfico muestra hasta cinco rutas. El tráfico externo a FlClash, incluido WireGuard excluido, no es visible.';
+
+  @override
+  String get guardResolverMissing =>
+      'Falta el túnel o el DNS de una excepción. Conéctalo o borra la entrada.';
+
+  @override
+  String get guardZones => 'Dominios internos e IP de los pares';
+
+  @override
+  String get guardZoneTip =>
+      'Opcional. Añade sufijos como corp.example para el DNS del túnel o IP de pares que deban evitar FlClash. Separa con espacios. Vacía para eliminar.';
+
+  @override
+  String get guardZoneError =>
+      'Indica hasta 32 sufijos o IP, sin puertos, máscaras ni comodines.';
 }

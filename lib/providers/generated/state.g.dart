@@ -533,7 +533,7 @@ final class NetworkSurveyProvider
   }
 }
 
-String _$networkSurveyHash() => r'f90db0ad73124b3c01e0da436509f5fc78e1b368';
+String _$networkSurveyHash() => r'3f029bfcf5d24c2458e175725d94e16e9bc202c0';
 
 abstract class _$NetworkSurvey extends $Notifier<NetworkGuard?> {
   NetworkGuard? build();
@@ -633,7 +633,7 @@ final class UpdateParamsProvider
   }
 }
 
-String _$updateParamsHash() => r'b43901d463331be73504de1ba3f8a686e2395531';
+String _$updateParamsHash() => r'0826832a6bcd27547d9483fae93eac91900803b2';
 
 @ProviderFor(coreOptions)
 final coreOptionsProvider = CoreOptionsProvider._();

@@ -28,6 +28,7 @@ String _message(AppLocalizations l, GuardIssue? issue) => switch (issue) {
   GuardIssue.fullTunnel => l.guardDefault,
   GuardIssue.competing => l.guardCompeting,
   GuardIssue.ambiguous => l.guardAmbiguous,
+  GuardIssue.missingResolver => l.guardResolverMissing,
   null => l.guardReady,
 };
 
@@ -58,10 +59,48 @@ class _CoexistenceViewState extends ConsumerState<CoexistenceView> {
     }
   }
 
+  Future<void> _editExceptions(String name, String current) async {
+    final l = context.appLocalizations;
+    final next = await dialogs.showCommonDialog<String>(
+      child: InputDialog(
+        title: name,
+        value: current,
+        labelText: l.guardZones,
+        keyboardType: TextInputType.url,
+        validator: (value) {
+          try {
+            parseTunnelExceptions(value ?? '');
+            return null;
+          } on FormatException {
+            return l.guardZoneError;
+          }
+        },
+      ),
+    );
+    if (next == null || !mounted || ref.read(isStartProvider)) return;
+    final extra = parseTunnelExceptions(next);
+    final parsed = [...extra.domains, ...extra.hosts];
+    ref.read(networkSettingProvider.notifier).update((state) {
+      final exceptions = {...state.wireGuardExceptions};
+      if (parsed.isEmpty) {
+        exceptions.remove(name);
+      } else {
+        exceptions[name] = parsed.join(' ');
+      }
+      return state.copyWith(wireGuardExceptions: exceptions);
+    });
+    await _inspect();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
     final report = ref.watch(networkSurveyProvider);
+    final exceptions = ref.watch(
+      networkSettingProvider.select((s) => s.wireGuardExceptions),
+    );
+    final names = {...?report?.tunnels, ...exceptions.keys};
+    final showEditor = _details && names.isNotEmpty;
     final active = ref.watch(isStartProvider);
     final enabled = ref.watch(smartCoexistenceProvider);
     final config = ref.watch(patchClashConfigProvider);
@@ -93,6 +132,10 @@ class _CoexistenceViewState extends ConsumerState<CoexistenceView> {
                               : report.issue,
                         ),
                 ),
+                subtitle:
+                    _details && report != null && report.competitors.isNotEmpty
+                    ? Text(report.competitors.join(' · '))
+                    : null,
                 trailing: Text(l.guardScan),
                 onTap: _busy ? null : _inspect,
               ),
@@ -117,13 +160,11 @@ class _CoexistenceViewState extends ConsumerState<CoexistenceView> {
                 ListItem(
                   title: const Text('DNS'),
                   trailing: Text('${report.servers.length}'),
-                  subtitle: _details
-                      ? Text(
-                          [...report.servers, ...report.zones.keys].join('\n'),
-                        )
+                  subtitle: _details && report.zones.isNotEmpty
+                      ? Text(report.zones.keys.join('\n'))
                       : null,
                 ),
-                if (report.tunnels.isNotEmpty)
+                if (report.tunnels.isNotEmpty || exceptions.isNotEmpty)
                   ListItem(
                     title: Text(_details ? l.showLess : l.showMore),
                     onTap: () => setState(() => _details = !_details),
@@ -132,9 +173,30 @@ class _CoexistenceViewState extends ConsumerState<CoexistenceView> {
             ),
             if (report.nested) ListFooter(text: l.guardNested, last: true),
             if (report.publicV6) ListFooter(text: l.guardV6, last: true),
-            if (report.zones.isEmpty && report.tunnels.isNotEmpty)
+            if (report.unscoped.isNotEmpty)
               ListFooter(text: l.guardDns, last: true),
           ],
+          if (showEditor)
+            generateSection(
+              title: l.guardZones,
+              items: [
+                for (final name in names)
+                  ListItem(
+                    title: Text(name),
+                    subtitle: Text(
+                      [
+                        ...?report?.resolvers[name],
+                        ?exceptions[name],
+                      ].join(' · '),
+                    ),
+                    trailing: Text(l.edit),
+                    onTap: _busy || active
+                        ? null
+                        : () => _editExceptions(name, exceptions[name] ?? ''),
+                  ),
+              ],
+            ),
+          if (showEditor) ListFooter(text: l.guardZoneTip, last: true),
           ListFooter(text: l.guardPrivacy, last: true),
         ],
       ),

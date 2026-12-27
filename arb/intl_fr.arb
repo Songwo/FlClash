@@ -1609,9 +1609,9 @@
   "guardCompeting": "Un autre tunnel gère Internet. Vérifiez-le avant de démarrer.",
   "guardAmbiguous": "Conflit de route ou de zone DNS entre deux tunnels",
   "guardNested": "Si le tunnel le plus précis tombe, Windows peut utiliser le réseau plus large.",
-  "guardDns": "WireGuard ne fournit aucun suffixe DNS. Vérifiez les noms internes personnalisés.",
-  "guardV6": "Route IPv6 par défaut détectée. Vérifiez le routage IPv6 du profil.",
-  "guardHelp": "Active les règles et le TUN et désactive le proxy système. Désactiver coupe le TUN. Démarrez séparément.",
+  "guardDns": "Certains tunnels ne fournissent pas de suffixe DNS. Dépliez les détails pour ajouter des domaines aux tunnels dotés d’un DNS.",
+  "guardV6": "Route publique IPv6 par défaut détectée. Le mode coexistence active aussi le routage IPv6 pour cette session.",
+  "guardHelp": "Active le mode règles et le TUN et désactive le proxy système. La désactivation rétablit ces trois réglages. Démarrez séparément.",
   "guardStopFirst": "Arrêtez FlClash avant de changer ce réglage.",
   "guardPrivacy": "Le contrôle reste local, sans lire les clés. Les routes et DNS détectés sont exclus et vérifiés toutes les 5 s en marche.",
   "guardRefused": "Démarrage bloqué. Vérifiez WireGuard, les autres tunnels, les règles et le TUN.",
@@ -1629,5 +1629,9 @@
   "flowUnknown": "Sortie inconnue",
   "flowEnded": "Terminée",
   "flowProxy": "Proxy",
-  "flowScope": "Débits et trajets des 256 dernières connexions actives et des fins récentes. Le graphe montre cinq trajets au plus. Le trafic hors FlClash, dont les routes WireGuard exclues, est invisible."
+  "flowScope": "Débits et trajets des 256 dernières connexions actives et des fins récentes. Le graphe montre cinq trajets au plus. Le trafic hors FlClash, dont les routes WireGuard exclues, est invisible.",
+  "guardResolverMissing": "Le tunnel ou le DNS d’une exception est absent. Reconnectez le tunnel ou effacez l’entrée.",
+  "guardZones": "Domaines internes et IP des pairs",
+  "guardZoneTip": "Facultatif. Ajoutez un suffixe comme corp.example pour le DNS du tunnel ou une IP de pair à exclure de FlClash. Séparez par des espaces. Videz pour retirer.",
+  "guardZoneError": "Entrez jusqu’à 32 suffixes ou IP sans port, masque ni joker."
 }

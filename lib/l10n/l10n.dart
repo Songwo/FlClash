@@ -9768,19 +9768,19 @@ abstract class AppLocalizations {
   /// No description provided for @guardDns.
   ///
   /// In en, this message translates to:
-  /// **'WireGuard did not advertise a DNS suffix. Verify custom internal names separately.'**
+  /// **'Some tunnels do not report a DNS suffix. Expand the details to add internal domains for tunnels with DNS.'**
   String get guardDns;
 
   /// No description provided for @guardV6.
   ///
   /// In en, this message translates to:
-  /// **'Windows has an IPv6 default route. Check that your profile also routes IPv6.'**
+  /// **'A public IPv6 default route was detected. Coexistence enables IPv6 routing for this session.'**
   String get guardV6;
 
   /// No description provided for @guardHelp.
   ///
   /// In en, this message translates to:
-  /// **'On selects Rule mode and TUN, and turns off the FlClash system proxy. Off disables TUN. Start separately.'**
+  /// **'Enabling selects Rule mode and TUN and disables the FlClash system proxy. Disabling restores those three settings. Start separately.'**
   String get guardHelp;
 
   /// No description provided for @guardStopFirst.
@@ -9890,6 +9890,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible.'**
   String get flowScope;
+
+  /// No description provided for @guardResolverMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A saved exception needs a tunnel or DNS that is offline. Reconnect it or clear that entry.'**
+  String get guardResolverMissing;
+
+  /// No description provided for @guardZones.
+  ///
+  /// In en, this message translates to:
+  /// **'Private domains and peer IPs'**
+  String get guardZones;
+
+  /// No description provided for @guardZoneTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Add a suffix like corp.example for this tunnel’s DNS or a peer IP to keep its transport outside FlClash. Separate entries with spaces. Clear to remove.'**
+  String get guardZoneTip;
+
+  /// No description provided for @guardZoneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter up to 32 domain suffixes or IPs. Omit ports, masks and wildcards.'**
+  String get guardZoneError;
 }
 
 class _AppLocalizationsDelegate

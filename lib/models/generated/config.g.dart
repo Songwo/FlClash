@@ -425,6 +425,19 @@ _NetworkProps _$NetworkPropsFromJson(Map<String, dynamic> json) =>
       pacScript: json['pacScript'] as String? ?? defaultPacScript,
       bypassPrivateRoute: json['bypassPrivateRoute'] as bool? ?? true,
       smartCoexistence: json['smartCoexistence'] as bool? ?? false,
+      beforeCoexistence: _$recordConvertNullable(
+        json['beforeCoexistence'],
+        ($jsonValue) => (
+          mode: $enumDecode(_$ModeEnumMap, $jsonValue['mode']),
+          systemProxy: $jsonValue['systemProxy'] as bool,
+          tun: $jsonValue['tun'] as bool,
+        ),
+      ),
+      wireGuardExceptions:
+          (json['wireGuardExceptions'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const <String, String>{},
       appendSystemDns: json['appendSystemDns'] as bool? ?? false,
       authentication: json['authentication'] == null
           ? defaultAuthenticationProps
@@ -441,9 +454,28 @@ Map<String, dynamic> _$NetworkPropsToJson(_NetworkProps instance) =>
       'pacScript': instance.pacScript,
       'bypassPrivateRoute': instance.bypassPrivateRoute,
       'smartCoexistence': instance.smartCoexistence,
+      'beforeCoexistence': instance.beforeCoexistence == null
+          ? null
+          : <String, dynamic>{
+              'mode': _$ModeEnumMap[instance.beforeCoexistence!.mode]!,
+              'systemProxy': instance.beforeCoexistence!.systemProxy,
+              'tun': instance.beforeCoexistence!.tun,
+            },
+      'wireGuardExceptions': instance.wireGuardExceptions,
       'appendSystemDns': instance.appendSystemDns,
       'authentication': instance.authentication,
     };
+
+const _$ModeEnumMap = {
+  Mode.rule: 'rule',
+  Mode.global: 'global',
+  Mode.direct: 'direct',
+};
+
+$Rec? _$recordConvertNullable<$Rec>(
+  Object? value,
+  $Rec Function(Map) convert,
+) => value == null ? null : convert(value as Map<String, dynamic>);
 
 _ProxiesStyleProps _$ProxiesStylePropsFromJson(Map<String, dynamic> json) =>
     _ProxiesStyleProps(

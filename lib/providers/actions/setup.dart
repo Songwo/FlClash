@@ -227,14 +227,27 @@ class SetupAction extends _$SetupAction
         ref.read(isDeveloperBuildProvider)) {
       return;
     }
+    final network = ref.read(networkSettingProvider);
+    if (network.smartCoexistence == enabled) return;
+    final patch = ref.read(patchClashConfigProvider);
+    final restore = network.beforeCoexistence;
     ref
         .read(networkSettingProvider.notifier)
         .update(
-          (settings) =>
-              settings.copyWith(smartCoexistence: enabled, systemProxy: false),
+          (settings) => settings.copyWith(
+            smartCoexistence: enabled,
+            systemProxy: !enabled && (restore?.systemProxy ?? false),
+            beforeCoexistence: enabled
+                ? (
+                    systemProxy: network.systemProxy,
+                    tun: patch.tun.enable,
+                    mode: patch.mode,
+                  )
+                : null,
+          ),
         );
-    if (enabled) changeMode(Mode.rule);
-    setTun(enabled);
+    changeMode(enabled ? Mode.rule : restore?.mode ?? patch.mode);
+    setTun(enabled || (restore?.tun ?? false));
   }
 
   /// The lost session gets no stop; work begun for the old run stops counting.

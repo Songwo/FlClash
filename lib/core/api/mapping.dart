@@ -1,4 +1,5 @@
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/network_guard.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart' as models;
 import 'package:fl_clash/models/models.dart'
@@ -304,12 +305,21 @@ models.PatchClashConfig effectiveConfigOf(
   required bool trafficStatistics,
   required bool tunAllowed,
   required bool developerBuild,
+  NetworkGuard? guard,
 }) {
   final base = config.forTrafficStatistics(trafficStatistics);
+  final enable =
+      base.tun.enable &&
+      tunAllowed &&
+      !developerBuild &&
+      (guard == null || (guard.ready && base.mode == Mode.rule));
+  final captureV6 = enable && (guard?.publicV6 ?? false);
   return base.copyWith(
-    tun: base.tun.copyWith(
-      enable: base.tun.enable && tunAllowed && !developerBuild,
-    ),
+    tun: base.tun.copyWith(enable: enable),
+    ipv6: captureV6 || base.ipv6,
+    generalOverrideKeys: captureV6
+        ? {...base.generalOverrideKeys, GeneralOverrideKey.ipv6}
+        : base.generalOverrideKeys,
     externalController: _effectiveControllerOf(
       base,
       developerBuild: developerBuild,

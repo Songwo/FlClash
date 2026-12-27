@@ -110,11 +110,8 @@ class SetupConfigApplier {
   ) => effectiveConfigOf(
     config,
     trafficStatistics: _ref.read(appSettingProvider).trafficStatistics,
-    tunAllowed:
-        _admitsTun(session) &&
-        (_ref.read(protectedNetworkProvider) == null ||
-            (_ref.read(protectedNetworkProvider)!.ready &&
-                config.mode == Mode.rule)),
+    tunAllowed: _admitsTun(session),
+    guard: _ref.read(protectedNetworkProvider),
     developerBuild: _ref.read(isDeveloperBuildProvider),
   );
 
@@ -385,6 +382,40 @@ class SetupConfigApplier {
     _ => applied,
   };
 
+  ({
+    CoreOptions options,
+    TailscaleInbound tailscale,
+    HostSettings host,
+    AppliedConfig applied,
+  })
+  _prepareTarget(_Build build, ConfigInputs inputs) {
+    final options = _ref.read(coreOptionsProvider);
+    final tailscaleInbound = switch (build) {
+      _Built() => inputs.tailscale.openInbound(
+        developerBuild: _ref.read(isDeveloperBuildProvider),
+      ),
+      _Unbuilt() => const TailscaleInbound(),
+    };
+    final host = hostSettingsOf(
+      _ref.read(patchClashConfigProvider),
+      credential: _ref.read(hostCredentialProvider),
+      developerBuild: _ref.read(isDeveloperBuildProvider),
+    );
+    final onceApplied = _appliedOf(
+      build,
+      inputs: inputs,
+      options: options,
+      tailscaleInbound: tailscaleInbound,
+      host: host,
+    );
+    return (
+      options: options,
+      tailscale: tailscaleInbound,
+      host: host,
+      applied: onceApplied,
+    );
+  }
+
   Future<SetupResult> apply({
     bool force = false,
     bool silence = false,
@@ -433,25 +464,8 @@ class SetupConfigApplier {
         final AppliedConfig onceApplied;
         final void Function() keep;
         try {
-          options = _ref.read(coreOptionsProvider);
-          tailscaleInbound = switch (build) {
-            _Built() => inputs.tailscale.openInbound(
-              developerBuild: _ref.read(isDeveloperBuildProvider),
-            ),
-            _Unbuilt() => const TailscaleInbound(),
-          };
-          host = hostSettingsOf(
-            _ref.read(patchClashConfigProvider),
-            credential: _ref.read(hostCredentialProvider),
-            developerBuild: _ref.read(isDeveloperBuildProvider),
-          );
-          onceApplied = _appliedOf(
-            build,
-            inputs: inputs,
-            options: options,
-            tailscaleInbound: tailscaleInbound,
-            host: host,
-          );
+          (:options, tailscale: tailscaleInbound, :host, applied: onceApplied) =
+              _prepareTarget(build, inputs);
           if (onceApplied case AppliedRunning(
             :final key,
           ) when !force && canSkipApply(globalState.appliedConfig, key)) {

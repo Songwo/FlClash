@@ -154,6 +154,40 @@ void main() {
     expect(applied, isEmpty);
     expect(host.read(isStartProvider), isFalse);
   });
+  test(
+    'public IPv6 is enabled for this guarded session without changing the stored override',
+    () async {
+      final saved = host.read(patchClashConfigProvider);
+      network = NetworkGuard.inspect([
+        _office,
+        const NetworkLink(
+          name: 'Wi-Fi',
+          kind: 71,
+          description: 'Wireless',
+          routes: ['0.0.0.0/0', '::/0'],
+        ),
+      ], device: 'FlClash');
+      expect(await setup.setRunning(true), isTrue);
+      expect(host.read(updateParamsProvider).ipv6, isTrue);
+      expect(
+        applied.single.patch.any(
+          (p) =>
+              p.path.length == 1 && p.path.first == 'ipv6' && p.value == true,
+        ),
+        isTrue,
+      );
+      expect(host.read(patchClashConfigProvider), saved);
+      await setup.setRunning(false);
+    },
+  );
+
+  test('a non-rule mode cannot silently take over public traffic', () async {
+    setup.changeMode(Mode.direct);
+    expect(await setup.setRunning(true), isFalse);
+    expect(applied, isEmpty);
+    expect(setup.listeners, isNot(contains(true)));
+  });
+
   test('listeners wait for the guarded apply and a fresh survey', () async {
     hold = Completer<void>();
     final start = setup.setRunning(true);

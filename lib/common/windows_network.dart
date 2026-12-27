@@ -166,6 +166,14 @@ List<NetworkLink> _links(Arena arena) {
   final lib = DynamicLibrary.open(
     '${Platform.environment['SystemRoot']}\\System32\\iphlpapi.dll',
   );
+  try {
+    return _readAdapters(lib, arena);
+  } finally {
+    lib.close();
+  }
+}
+
+List<NetworkLink> _readAdapters(DynamicLibrary lib, Arena arena) {
   final get = lib.lookupFunction<_AdaptersNative, _AdaptersDart>(
     'GetAdaptersAddresses',
   );
