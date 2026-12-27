@@ -123,6 +123,18 @@ class ConnectionLog {
     return out;
   }
 
+  List<TrackerInfo> recentActive(int limit) {
+    final out = <TrackerInfo>[];
+    for (
+      var entry = _entries.activeTail;
+      entry != null && out.length < limit;
+      entry = entry.activePrev
+    ) {
+      out.add(_infoOf(entry));
+    }
+    return out;
+  }
+
   /// A poll's slots hold only within one lineage.
   Object get lineage => _entries;
 

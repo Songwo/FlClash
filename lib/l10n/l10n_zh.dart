@@ -5282,4 +5282,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardChanged => '网络保护范围有变化，已请求停止 FlClash。请核对智能共存后再启动。';
+
+  @override
+  String get flowTitle => '实时流向';
+
+  @override
+  String get flowTarget => '应用与目标';
+
+  @override
+  String get flowExit => '出口节点';
+
+  @override
+  String get flowLive => '实时更新';
+
+  @override
+  String get flowPaused => '已暂停';
+
+  @override
+  String get flowPause => '暂停画面';
+
+  @override
+  String get flowResume => '恢复实时';
+
+  @override
+  String get flowHint => '点选线路查看详情';
+
+  @override
+  String get flowWaiting => '等待经过 FlClash 的连接';
+
+  @override
+  String get flowRoutes => '连接路径';
+
+  @override
+  String get flowUnknown => '未知出口';
+
+  @override
+  String get flowEnded => '已结束';
+
+  @override
+  String get flowProxy => '代理';
+
+  @override
+  String get flowScope =>
+      '速率和路径按最近 256 条活跃连接及刚结束的连接统计，图中最多显示 5 条路径。绕过 FlClash 的流量（含已排除的 WireGuard 内网）不可见。';
 }

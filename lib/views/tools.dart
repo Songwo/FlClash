@@ -9,6 +9,7 @@ import 'package:fl_clash/views/access.dart';
 import 'package:fl_clash/views/agent_routes.dart';
 import 'package:fl_clash/views/backup_and_restore.dart';
 import 'package:fl_clash/views/coexistence.dart';
+import 'package:fl_clash/views/connection/live_flows.dart';
 import 'package:fl_clash/views/config/general.dart';
 import 'package:fl_clash/views/hotkey.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -70,6 +71,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
       title: context.appLocalizations.coreGroup,
       items: [
         const _NetworkItem(),
+        const LiveFlowEntry(),
         if (system.isWindows) const CoexistenceEntry(),
         const _DnsItem(),
         if (system.isAndroid) const _AccessItem(),

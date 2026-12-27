@@ -1615,5 +1615,19 @@
   "guardStopFirst": "Detén FlClash antes de cambiar esta opción.",
   "guardPrivacy": "La comprobación es local y no lee claves. Se excluyen rutas y DNS detectados y se revisan cada 5 s en ejecución.",
   "guardRefused": "Inicio bloqueado. Comprueba WireGuard, otros túneles, el modo de reglas y TUN.",
-  "guardChanged": "La red cambió. Se solicitó detener FlClash. Revisa la coexistencia antes de reiniciar."
+  "guardChanged": "La red cambió. Se solicitó detener FlClash. Revisa la coexistencia antes de reiniciar.",
+  "flowTitle": "Tráfico en vivo",
+  "flowTarget": "Aplicación y destino",
+  "flowExit": "Nodo de salida",
+  "flowLive": "En vivo",
+  "flowPaused": "En pausa",
+  "flowPause": "Pausar vista",
+  "flowResume": "Reanudar",
+  "flowHint": "Elige una ruta para ver detalles",
+  "flowWaiting": "Esperando conexiones de FlClash",
+  "flowRoutes": "Rutas de conexión",
+  "flowUnknown": "Salida desconocida",
+  "flowEnded": "Finalizada",
+  "flowProxy": "Proxy",
+  "flowScope": "Las velocidades y rutas cubren hasta 256 conexiones activas recientes y cierres recientes. El gráfico muestra hasta cinco rutas. El tráfico externo a FlClash, incluido WireGuard excluido, no es visible."
 }

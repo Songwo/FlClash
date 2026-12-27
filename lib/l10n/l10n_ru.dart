@@ -5598,4 +5598,47 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guardChanged =>
       'Сеть изменилась. Запрошена остановка FlClash. Проверьте параметры перед запуском.';
+
+  @override
+  String get flowTitle => 'Потоки в реальном времени';
+
+  @override
+  String get flowTarget => 'Приложение и цель';
+
+  @override
+  String get flowExit => 'Выходной узел';
+
+  @override
+  String get flowLive => 'В эфире';
+
+  @override
+  String get flowPaused => 'Пауза';
+
+  @override
+  String get flowPause => 'Пауза просмотра';
+
+  @override
+  String get flowResume => 'Продолжить';
+
+  @override
+  String get flowHint => 'Выберите путь для подробностей';
+
+  @override
+  String get flowWaiting => 'Ожидание подключений FlClash';
+
+  @override
+  String get flowRoutes => 'Пути подключений';
+
+  @override
+  String get flowUnknown => 'Неизвестный выход';
+
+  @override
+  String get flowEnded => 'Закрыто';
+
+  @override
+  String get flowProxy => 'Прокси';
+
+  @override
+  String get flowScope =>
+      'Скорость и пути для последних 256 активных и недавно закрытых подключений. На графике до пяти путей. Трафик вне FlClash, включая исключённые маршруты WireGuard, не виден.';
 }

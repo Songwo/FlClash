@@ -5,6 +5,7 @@ import 'app_glyphs.dart';
 
 final _glyphTones = <Glyph, GlyphTone>{
   AppGlyphs.dataUsage: GlyphTone.data,
+  AppGlyphs.radar: GlyphTone.data,
   AppGlyphs.backupRestore: GlyphTone.data,
   AppGlyphs.resources: GlyphTone.data,
   AppGlyphs.photos: GlyphTone.data,
@@ -28,6 +29,7 @@ final _glyphTones = <Glyph, GlyphTone>{
   AppGlyphs.info: GlyphTone.system,
   AppGlyphs.code: GlyphTone.system,
   AppGlyphs.lockOpen: GlyphTone.system,
+  AppGlyphs.lock: GlyphTone.system,
   AppGlyphs.close: GlyphTone.system,
   AppGlyphs.clock: GlyphTone.system,
   AppGlyphs.block: GlyphTone.system,

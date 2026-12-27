@@ -5336,4 +5336,47 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardChanged => 'ネットワークが変わり停止を要求しました。再起動前に共存設定を確認してください。';
+
+  @override
+  String get flowTitle => 'リアルタイム通信';
+
+  @override
+  String get flowTarget => 'アプリと宛先';
+
+  @override
+  String get flowExit => '出口ノード';
+
+  @override
+  String get flowLive => 'ライブ';
+
+  @override
+  String get flowPaused => '一時停止中';
+
+  @override
+  String get flowPause => '表示を停止';
+
+  @override
+  String get flowResume => '表示を再開';
+
+  @override
+  String get flowHint => '経路を選択して詳細を表示';
+
+  @override
+  String get flowWaiting => 'FlClash 経由の接続を待機中';
+
+  @override
+  String get flowRoutes => '接続経路';
+
+  @override
+  String get flowUnknown => '出口不明';
+
+  @override
+  String get flowEnded => '終了';
+
+  @override
+  String get flowProxy => 'プロキシ';
+
+  @override
+  String get flowScope =>
+      '直近の最大 256 件の有効な接続と終了直後の通信を集計し、図に最大 5 経路を表示します。除外した WireGuard など FlClash 外の通信は表示されません。';
 }

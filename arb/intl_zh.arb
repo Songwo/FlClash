@@ -1615,5 +1615,19 @@
   "guardStopFirst": "请先停止 FlClash 再切换共存模式。",
   "guardPrivacy": "只在本机检测，不读取 WireGuard 密钥。FlClash 将排除检测到的路由和 DNS 服务器，运行时每 5 秒复查。",
   "guardRefused": "已阻止启动。请在智能共存中核对 WireGuard、其他隧道、规则模式和虚拟网卡。",
-  "guardChanged": "网络保护范围有变化，已请求停止 FlClash。请核对智能共存后再启动。"
+  "guardChanged": "网络保护范围有变化，已请求停止 FlClash。请核对智能共存后再启动。",
+  "flowTitle": "实时流向",
+  "flowTarget": "应用与目标",
+  "flowExit": "出口节点",
+  "flowLive": "实时更新",
+  "flowPaused": "已暂停",
+  "flowPause": "暂停画面",
+  "flowResume": "恢复实时",
+  "flowHint": "点选线路查看详情",
+  "flowWaiting": "等待经过 FlClash 的连接",
+  "flowRoutes": "连接路径",
+  "flowUnknown": "未知出口",
+  "flowEnded": "已结束",
+  "flowProxy": "代理",
+  "flowScope": "速率和路径按最近 256 条活跃连接及刚结束的连接统计，图中最多显示 5 条路径。绕过 FlClash 的流量（含已排除的 WireGuard 内网）不可见。"
 }

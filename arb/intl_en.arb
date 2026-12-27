@@ -1820,5 +1820,19 @@
   "guardStopFirst": "Stop FlClash before changing this setting.",
   "guardPrivacy": "Inspection stays on this PC. No WireGuard keys are read. FlClash excludes detected routes and DNS servers, and checks every 5 seconds while running.",
   "guardRefused": "Start blocked. Check WireGuard, other tunnels, Rule mode and TUN in Smart coexistence.",
-  "guardChanged": "The network changed. FlClash requested a stop. Review Smart coexistence before restarting."
+  "guardChanged": "The network changed. FlClash requested a stop. Review Smart coexistence before restarting.",
+  "flowTitle": "Live traffic",
+  "flowTarget": "App and destination",
+  "flowExit": "Exit node",
+  "flowLive": "Live",
+  "flowPaused": "Paused",
+  "flowPause": "Pause view",
+  "flowResume": "Resume view",
+  "flowHint": "Select a path for details",
+  "flowWaiting": "Waiting for connections through FlClash",
+  "flowRoutes": "Connection paths",
+  "flowUnknown": "Unknown exit",
+  "flowEnded": "Closed",
+  "flowProxy": "Proxied",
+  "flowScope": "Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible."
 }

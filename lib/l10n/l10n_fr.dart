@@ -5654,4 +5654,47 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guardChanged =>
       'Réseau modifié. Arrêt de FlClash demandé. Vérifiez la cohabitation avant de redémarrer.';
+
+  @override
+  String get flowTitle => 'Flux en direct';
+
+  @override
+  String get flowTarget => 'Appli et destination';
+
+  @override
+  String get flowExit => 'Nœud de sortie';
+
+  @override
+  String get flowLive => 'En direct';
+
+  @override
+  String get flowPaused => 'En pause';
+
+  @override
+  String get flowPause => 'Figer la vue';
+
+  @override
+  String get flowResume => 'Reprendre';
+
+  @override
+  String get flowHint => 'Choisir un trajet pour les détails';
+
+  @override
+  String get flowWaiting => 'En attente de connexions via FlClash';
+
+  @override
+  String get flowRoutes => 'Trajets';
+
+  @override
+  String get flowUnknown => 'Sortie inconnue';
+
+  @override
+  String get flowEnded => 'Terminée';
+
+  @override
+  String get flowProxy => 'Proxy';
+
+  @override
+  String get flowScope =>
+      'Débits et trajets des 256 dernières connexions actives et des fins récentes. Le graphe montre cinq trajets au plus. Le trafic hors FlClash, dont les routes WireGuard exclues, est invisible.';
 }

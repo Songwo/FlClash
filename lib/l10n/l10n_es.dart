@@ -5650,4 +5650,47 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guardChanged =>
       'La red cambió. Se solicitó detener FlClash. Revisa la coexistencia antes de reiniciar.';
+
+  @override
+  String get flowTitle => 'Tráfico en vivo';
+
+  @override
+  String get flowTarget => 'Aplicación y destino';
+
+  @override
+  String get flowExit => 'Nodo de salida';
+
+  @override
+  String get flowLive => 'En vivo';
+
+  @override
+  String get flowPaused => 'En pausa';
+
+  @override
+  String get flowPause => 'Pausar vista';
+
+  @override
+  String get flowResume => 'Reanudar';
+
+  @override
+  String get flowHint => 'Elige una ruta para ver detalles';
+
+  @override
+  String get flowWaiting => 'Esperando conexiones de FlClash';
+
+  @override
+  String get flowRoutes => 'Rutas de conexión';
+
+  @override
+  String get flowUnknown => 'Salida desconocida';
+
+  @override
+  String get flowEnded => 'Finalizada';
+
+  @override
+  String get flowProxy => 'Proxy';
+
+  @override
+  String get flowScope =>
+      'Las velocidades y rutas cubren hasta 256 conexiones activas recientes y cierres recientes. El gráfico muestra hasta cinco rutas. El tráfico externo a FlClash, incluido WireGuard excluido, no es visible.';
 }

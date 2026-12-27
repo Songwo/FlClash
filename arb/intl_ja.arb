@@ -1615,5 +1615,19 @@
   "guardStopFirst": "変更する前に FlClash を停止してください。",
   "guardPrivacy": "端末内で検査し、鍵を読み取りません。検出した経路と DNS を除外し、実行中は 5 秒ごとに再確認します。",
   "guardRefused": "起動を中止しました。共存設定で WireGuard、他のトンネル、ルールモードと TUN を確認してください。",
-  "guardChanged": "ネットワークが変わり停止を要求しました。再起動前に共存設定を確認してください。"
+  "guardChanged": "ネットワークが変わり停止を要求しました。再起動前に共存設定を確認してください。",
+  "flowTitle": "リアルタイム通信",
+  "flowTarget": "アプリと宛先",
+  "flowExit": "出口ノード",
+  "flowLive": "ライブ",
+  "flowPaused": "一時停止中",
+  "flowPause": "表示を停止",
+  "flowResume": "表示を再開",
+  "flowHint": "経路を選択して詳細を表示",
+  "flowWaiting": "FlClash 経由の接続を待機中",
+  "flowRoutes": "接続経路",
+  "flowUnknown": "出口不明",
+  "flowEnded": "終了",
+  "flowProxy": "プロキシ",
+  "flowScope": "直近の最大 256 件の有効な接続と終了直後の通信を集計し、図に最大 5 経路を表示します。除外した WireGuard など FlClash 外の通信は表示されません。"
 }

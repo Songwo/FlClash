@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'agent.dart';
 import 'agent_mcp.dart';
 import 'coexistence.dart';
+import 'connection/live_flows.dart';
 
 class AgentHome extends ConsumerStatefulWidget {
   const AgentHome({super.key});
@@ -221,6 +222,7 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
               generateSection(
                 items: [
                   if (system.isWindows) const CoexistenceEntry(),
+                  const LiveFlowEntry(),
                   ListItem.open(
                     leading: const GlyphIcon(AppGlyphs.send),
                     title: Text(l.agentChat),

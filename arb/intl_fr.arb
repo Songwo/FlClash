@@ -1615,5 +1615,19 @@
   "guardStopFirst": "Arrêtez FlClash avant de changer ce réglage.",
   "guardPrivacy": "Le contrôle reste local, sans lire les clés. Les routes et DNS détectés sont exclus et vérifiés toutes les 5 s en marche.",
   "guardRefused": "Démarrage bloqué. Vérifiez WireGuard, les autres tunnels, les règles et le TUN.",
-  "guardChanged": "Réseau modifié. Arrêt de FlClash demandé. Vérifiez la cohabitation avant de redémarrer."
+  "guardChanged": "Réseau modifié. Arrêt de FlClash demandé. Vérifiez la cohabitation avant de redémarrer.",
+  "flowTitle": "Flux en direct",
+  "flowTarget": "Appli et destination",
+  "flowExit": "Nœud de sortie",
+  "flowLive": "En direct",
+  "flowPaused": "En pause",
+  "flowPause": "Figer la vue",
+  "flowResume": "Reprendre",
+  "flowHint": "Choisir un trajet pour les détails",
+  "flowWaiting": "En attente de connexions via FlClash",
+  "flowRoutes": "Trajets",
+  "flowUnknown": "Sortie inconnue",
+  "flowEnded": "Terminée",
+  "flowProxy": "Proxy",
+  "flowScope": "Débits et trajets des 256 dernières connexions actives et des fins récentes. Le graphe montre cinq trajets au plus. Le trafic hors FlClash, dont les routes WireGuard exclues, est invisible."
 }

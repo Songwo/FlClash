@@ -9806,6 +9806,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The network changed. FlClash requested a stop. Review Smart coexistence before restarting.'**
   String get guardChanged;
+
+  /// No description provided for @flowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live traffic'**
+  String get flowTitle;
+
+  /// No description provided for @flowTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'App and destination'**
+  String get flowTarget;
+
+  /// No description provided for @flowExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit node'**
+  String get flowExit;
+
+  /// No description provided for @flowLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get flowLive;
+
+  /// No description provided for @flowPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get flowPaused;
+
+  /// No description provided for @flowPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause view'**
+  String get flowPause;
+
+  /// No description provided for @flowResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume view'**
+  String get flowResume;
+
+  /// No description provided for @flowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a path for details'**
+  String get flowHint;
+
+  /// No description provided for @flowWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for connections through FlClash'**
+  String get flowWaiting;
+
+  /// No description provided for @flowRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection paths'**
+  String get flowRoutes;
+
+  /// No description provided for @flowUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown exit'**
+  String get flowUnknown;
+
+  /// No description provided for @flowEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get flowEnded;
+
+  /// No description provided for @flowProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxied'**
+  String get flowProxy;
+
+  /// No description provided for @flowScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible.'**
+  String get flowScope;
 }
 
 class _AppLocalizationsDelegate

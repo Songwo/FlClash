@@ -5595,4 +5595,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guardChanged =>
       'The network changed. FlClash requested a stop. Review Smart coexistence before restarting.';
+
+  @override
+  String get flowTitle => 'Live traffic';
+
+  @override
+  String get flowTarget => 'App and destination';
+
+  @override
+  String get flowExit => 'Exit node';
+
+  @override
+  String get flowLive => 'Live';
+
+  @override
+  String get flowPaused => 'Paused';
+
+  @override
+  String get flowPause => 'Pause view';
+
+  @override
+  String get flowResume => 'Resume view';
+
+  @override
+  String get flowHint => 'Select a path for details';
+
+  @override
+  String get flowWaiting => 'Waiting for connections through FlClash';
+
+  @override
+  String get flowRoutes => 'Connection paths';
+
+  @override
+  String get flowUnknown => 'Unknown exit';
+
+  @override
+  String get flowEnded => 'Closed';
+
+  @override
+  String get flowProxy => 'Proxied';
+
+  @override
+  String get flowScope =>
+      'Rates and paths cover up to 256 recent active connections and recent closures. The chart highlights five paths. Traffic outside FlClash, including excluded WireGuard routes, is not visible.';
 }

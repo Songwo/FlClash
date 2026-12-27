@@ -5,6 +5,7 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/features.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'capture_hosts.dart';
 import 'capture_overview.dart';
 import 'http_capture.dart';
+import 'live_flows.dart';
 import 'requests_connections.dart';
 import 'requests_detail_pane.dart';
 import 'requests_dns.dart';
@@ -447,6 +449,17 @@ class _RequestsViewState extends ConsumerState<RequestsView>
     return Scaffold(
       title: PageLabel.requests.label,
       searchState: AppBarSearchState(onSearch: _search),
+      primaryAction: _segment == RequestsSegment.connections
+          ? IconButtonData(
+              glyph: AppGlyphs.radar,
+              tooltip: context.appLocalizations.flowTitle,
+              onPressed: () => showNestedExtend<void>(
+                context,
+                props: const ExtendProps(forceFull: true),
+                builder: (_) => const LiveFlowsView(),
+              ),
+            )
+          : null,
       header: split ? null : header,
       menuItems: _buildMenuItems(
         hasActive: hasActive,

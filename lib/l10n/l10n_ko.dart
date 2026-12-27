@@ -5423,4 +5423,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardChanged => '네트워크가 변경되어 중지를 요청했습니다. 재시작 전에 공존 설정을 확인하세요.';
+
+  @override
+  String get flowTitle => '실시간 흐름';
+
+  @override
+  String get flowTarget => '앱과 목적지';
+
+  @override
+  String get flowExit => '출구 노드';
+
+  @override
+  String get flowLive => '실시간';
+
+  @override
+  String get flowPaused => '일시 정지됨';
+
+  @override
+  String get flowPause => '화면 일시 정지';
+
+  @override
+  String get flowResume => '실시간 재개';
+
+  @override
+  String get flowHint => '경로를 선택해 상세 보기';
+
+  @override
+  String get flowWaiting => 'FlClash 연결을 기다리는 중';
+
+  @override
+  String get flowRoutes => '연결 경로';
+
+  @override
+  String get flowUnknown => '알 수 없는 출구';
+
+  @override
+  String get flowEnded => '종료됨';
+
+  @override
+  String get flowProxy => '프록시';
+
+  @override
+  String get flowScope =>
+      '최근 활성 연결 최대 256개 및 방금 종료된 연결을 집계하고 경로를 최대 5개 표시합니다. 제외된 WireGuard 등 FlClash 외부 트래픽은 표시되지 않습니다.';
 }
