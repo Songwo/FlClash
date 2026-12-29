@@ -559,6 +559,8 @@ enum PageLabel {
   resources,
   dns,
   usage,
+  agent,
+  liveFlows,
 }
 
 enum RuleAction {

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/features/connection/flow_canvas.dart';
 import 'package:fl_clash/features/connection/flow_sample.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:flutter/widgets.dart';
 
@@ -32,6 +33,7 @@ class FlowBoard extends StatelessWidget {
     required this.paused,
     required this.active,
     required this.filtered,
+    this.demo = false,
   });
 
   final FlowSnapshot snapshot;
@@ -41,6 +43,7 @@ class FlowBoard extends StatelessWidget {
   final bool paused;
   final bool active;
   final bool filtered;
+  final bool demo;
 
   @override
   Widget build(BuildContext context) {
@@ -96,16 +99,23 @@ class FlowBoard extends StatelessWidget {
                 if (lanes.isEmpty)
                   SizedBox(
                     height: 166,
-                    child: Center(
-                      child: Text(
-                        filtered
-                            ? l.noData
-                            : active
-                            ? l.flowWaiting
-                            : l.notRunning,
-                        textAlign: TextAlign.center,
-                        style: small,
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const GlyphIcon(
+                          AppGlyphs.swap,
+                          color: _muted,
+                          size: 34,
+                        ),
+                        const SizedBox(height: 10),
+                        Flexible(
+                          child: Text(
+                            filtered ? l.noData : l.flowWaiting,
+                            textAlign: TextAlign.center,
+                            style: small,
+                          ),
+                        ),
+                      ],
                     ),
                   )
                 else
@@ -133,6 +143,8 @@ class FlowBoard extends StatelessWidget {
                             ? l.flowPaused
                             : !active
                             ? l.notRunning
+                            : demo
+                            ? l.flowDemo
                             : l.flowLive,
                         style: label,
                       ),
@@ -140,7 +152,7 @@ class FlowBoard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        l.flowHint,
+                        lanes.isEmpty ? '' : l.flowHint,
                         textAlign: TextAlign.end,
                         style: label,
                       ),

@@ -103,6 +103,71 @@ void main() {
     },
   );
 
+  testWidgets('offline demo updates, pauses and exits without real counters', (
+    tester,
+  ) async {
+    final c = await _show(tester, online: false, width: 1100);
+    final demand = c.read(connectionBookProvider).demand;
+    final real = c.read(requestsProvider);
+    expect(find.text('演示数据'), findsNothing);
+    await tester.tap(find.text('演示流量'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 230));
+    expect(_board(tester).demo, isTrue);
+    expect(find.text('演示数据'), findsOneWidget);
+    expect(find.text('实时更新'), findsNothing);
+    expect(_board(tester).lanes, hasLength(5));
+    expect(_board(tester).snapshot.downRate, greaterThan(0));
+    expect(demand.wanted, isFalse);
+    final row = find.text('tiktok.com').last;
+    expect(
+      tester.getTopLeft(row).dx,
+      greaterThan(tester.getTopRight(find.byType(FlowBoard)).dx),
+    );
+    await tester.tap(row);
+    await tester.pump();
+    expect(_board(tester).selected?.target, 'tiktok.com');
+    expect(find.text('UK → London 01'), findsOneWidget);
+    await tester.tap(find.text('暂停画面'));
+    await tester.pumpAndSettle();
+    final snapshot = _board(tester).snapshot;
+    await tester.pump(const Duration(seconds: 2));
+    expect(_board(tester).snapshot, same(snapshot));
+    await tester.tap(find.text('退出演示'));
+    await tester.pumpAndSettle();
+    expect(_board(tester).demo, isFalse);
+    expect(_board(tester).active, isFalse);
+    expect(_board(tester).lanes, isEmpty);
+    expect(_board(tester).selected, isNull);
+    expect(find.text('tiktok.com'), findsNothing);
+    expect(demand.wanted, isFalse);
+    expect(c.read(requestsProvider), same(real));
+  });
+
+  testWidgets('reconnecting replaces the demo with a new live snapshot', (
+    tester,
+  ) async {
+    final c = await _show(tester);
+    c.read(coreStatusProvider.notifier).value = CoreStatus.disconnected;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.tap(find.text('演示流量'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(_board(tester).demo, isTrue);
+    expect(c.read(connectionBookProvider).demand.wanted, isFalse);
+    await tester.tap(find.text('tiktok.com').first);
+    await tester.pump();
+    c.read(coreStatusProvider.notifier).value = CoreStatus.connected;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(_board(tester).demo, isFalse);
+    expect(_board(tester).selected, isNull);
+    expect(find.text('tiktok.com'), findsNothing);
+    expect(find.text('London'), findsOneWidget);
+    expect(c.read(connectionBookProvider).demand.wanted, isTrue);
+  });
+
   testWidgets(
     'selecting a lane shows the reported chain and filtering clears unrelated detail',
     (tester) async {
@@ -178,6 +243,29 @@ void main() {
     await tester.tap(find.text('暂停画面'));
     await tester.pumpAndSettle();
     expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
+  testWidgets('selecting a busy lane reveals its row in a long desktop list', (
+    tester,
+  ) async {
+    final c = await _show(tester, width: 1120, reduced: true);
+    final log = c.read(requestsProvider.notifier);
+    log.addRequests([
+      for (var i = 5; i <= 100; i++)
+        _wire(i, 'client$i.example', ['Relay $i', 'Auto']),
+    ]);
+    await tester.pump(const Duration(milliseconds: 220));
+    log.updateTraffic({7: (upload: 8192, download: 1048576)});
+    await tester.pump(const Duration(milliseconds: 220));
+    final target = find.text('client7.example').hitTestable();
+    expect(target, findsOneWidget);
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+    expect(find.text('Auto → Relay 7'), findsOneWidget);
+    expect(target, findsNWidgets(2));
+    await tester.tap(target.last);
+    await tester.pumpAndSettle();
+    expect(_board(tester).selected, isNull);
   });
 
   testWidgets('selecting a row below the initial graph reveals its full path', (

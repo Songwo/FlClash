@@ -9,13 +9,43 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get agentPrompt => '想让哪些应用走哪个节点？';
+
+  @override
+  String get agentSample => '分流示例';
+
+  @override
+  String get agentTryExample => '试用示例';
+
+  @override
+  String get agentProfileHint => '选择配置后，才能匹配节点并应用规则。';
+
+  @override
+  String get flowDemo => '演示数据';
+
+  @override
+  String get flowDemoStart => '演示流量';
+
+  @override
+  String get flowDemoEnd => '退出演示';
+
+  @override
+  String get flowDemoNotice => '以下为模拟连接和速率，不会发送请求，也不会更改网络设置。';
+
+  @override
   String get agentRoutes => '本地智能分流';
 
   @override
   String get agentChat => '与模型对话';
 
   @override
-  String get agentRouteHelp => '本机解析，无需 API 密钥。每行一条或用逗号分隔，最多 20 条。点击示例即可试用。';
+  String get agentRouteHelp => '在本机解析，无需 API 密钥。最多 20 条，用逗号或换行分隔。';
+
+  @override
+  String get agentRouteDraft => '分流草稿';
+
+  @override
+  String get agentDraftHint => '预览后核对实际节点。确认应用前不会修改配置。';
 
   @override
   String get agentRouteExample => '抖音直连，TikTok 走英国，Muse 走美国';

@@ -17,6 +17,8 @@ extension PageLabelL10n on PageLabel {
       PageLabel.resources => appLocalizations.resources,
       PageLabel.dns => appLocalizations.dnsQueries,
       PageLabel.usage => appLocalizations.trafficUsage,
+      PageLabel.agent => appLocalizations.agentTitle,
+      PageLabel.liveFlows => appLocalizations.flowTitle,
     };
   }
 }

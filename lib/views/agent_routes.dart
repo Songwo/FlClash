@@ -7,14 +7,15 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/ui/ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'agent.dart';
+import 'agent_composer.dart';
 import 'agent_mcp.dart';
 import 'coexistence.dart';
 import 'connection/live_flows.dart';
+import 'profiles/profiles.dart';
 
 class AgentHome extends ConsumerStatefulWidget {
   const AgentHome({super.key});
@@ -143,6 +144,47 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
     final mode = ref.watch(
       patchClashConfigProvider.select((state) => state.mode),
     );
+    final compose = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AgentComposer(
+          controller: _input,
+          profile: profile?.realLabel ?? l.noProfileDirect,
+          mode: mode.label,
+          enabled: !_busy,
+          onPreview: _draft.isEmpty || stale ? _preview : null,
+          onChanged: () {
+            if (_draft.isNotEmpty || _notice != null) setState(_reset);
+          },
+        ),
+        if (_notice case final text?) ListFooter(text: text, last: true),
+        if (_undo case final last? when profile?.id == last.batch.profileId)
+          TextButton(
+            onPressed: _busy ? null : () => _apply(last, undo: true),
+            child: Text(l.undo),
+          ),
+      ],
+    );
+    final review = _reviewPane(profile, mode, stale);
+    final tools = generateSection(
+      items: [
+        if (system.isWindows) const CoexistenceEntry(),
+        const LiveFlowEntry(),
+        ListItem.open(
+          leading: const GlyphIcon(AppGlyphs.send),
+          title: Text(l.agentChat),
+          widget: const AgentView(),
+          onChanged: _receive,
+        ),
+        ListItem.open(
+          leading: const GlyphIcon(AppGlyphs.link),
+          title: Text(l.agentMcp),
+          widget: const AgentMcpView(),
+          onChanged: _receive,
+        ),
+      ],
+    );
+
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
@@ -152,95 +194,127 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
           ignoring: _busy,
           child: SectionsView(
             children: [
-              generateSection(
-                title: l.agentRoutes,
-                footer: _draft.isEmpty ? l.agentRouteHelp : null,
-                last: true,
-                items: [
-                  ListItem(
-                    title: Text(profile?.realLabel ?? l.noProfileDirect),
-                    trailing: Text(mode.label),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: TextField(
-                      controller: _input,
-                      enabled: !_busy,
-                      keyboardType: TextInputType.multiline,
-                      minLines: 3,
-                      maxLines: null,
-                      autocorrect: false,
-                      enableIMEPersonalizedLearning: false,
-                      inputFormatters: [LengthLimitingTextInputFormatter(2048)],
-                      decoration: InputDecoration(
-                        hintText: l.agentRouteExample,
-                        hintMaxLines: 3,
-                      ),
-                      onChanged: (_) {
-                        if (_draft.isNotEmpty || _notice != null) {
-                          setState(_reset);
-                        }
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1280),
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        const gap = 20.0;
+                        final scale =
+                            MediaQuery.textScalerOf(context).scale(16) / 16;
+                        final wide = box.maxWidth >= 760 * scale.clamp(1, 1.5);
+                        final width = wide
+                            ? (box.maxWidth - gap) / 2
+                            : box.maxWidth;
+                        return Wrap(
+                          spacing: gap,
+                          runSpacing: 16,
+                          children: [
+                            SizedBox(
+                              width: width,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  compose,
+                                  if (wide) ...[
+                                    const SizedBox(height: 16),
+                                    tools,
+                                  ],
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: width, child: review),
+                            if (!wide) SizedBox(width: width, child: tools),
+                          ],
+                        );
                       },
                     ),
                   ),
-                  if (_draft.isEmpty)
-                    ListItem(
-                      leading: const GlyphIcon(AppGlyphs.sparkle),
-                      title: Text(l.agentRouteExample),
-                      onTap: () {
-                        _input.text = l.agentRouteExample;
-                        _preview();
-                      },
-                    ),
-                ],
-              ),
-              if (_draft.isEmpty || stale)
-                Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: Center(
-                    child: FilledButton(
-                      onPressed: _preview,
-                      child: Text(l.preview),
-                    ),
-                  ),
                 ),
-              if (_notice case final text?) ListFooter(text: text, last: true),
-              if (_undo case final last?
-                  when profile?.id == last.batch.profileId)
-                TextButton(
-                  onPressed: () => _apply(last, undo: true),
-                  child: Text(l.undo),
-                ),
-              if (_draft.isNotEmpty)
-                if (profile == null || stale)
-                  ListFooter(
-                    text: profile == null ? l.noProfileDirect : l.agentStale,
-                    last: true,
-                  )
-                else
-                  _review(profile, mode),
-              generateSection(
-                items: [
-                  if (system.isWindows) const CoexistenceEntry(),
-                  const LiveFlowEntry(),
-                  ListItem.open(
-                    leading: const GlyphIcon(AppGlyphs.send),
-                    title: Text(l.agentChat),
-                    widget: const AgentView(),
-                    onChanged: _receive,
-                  ),
-                  ListItem.open(
-                    leading: const GlyphIcon(AppGlyphs.link),
-                    title: Text(l.agentMcp),
-                    widget: const AgentMcpView(),
-                    onChanged: _receive,
-                  ),
-                ],
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _reviewPane(Profile? profile, Mode mode, bool stale) {
+    if (_draft.isEmpty) return _draftMap();
+    final l = context.appLocalizations;
+    if (stale) return ListFooter(text: l.agentStale, last: true);
+    if (profile != null) return _review(profile, mode);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AgentRouteMap(
+          routes: _draft,
+          title: l.preview,
+          hint: l.agentProfileHint,
+        ),
+        const SizedBox(height: 16),
+        generateSection(
+          items: [
+            ListItem.open(
+              leading: const GlyphIcon(AppGlyphs.profiles),
+              title: Text(l.profiles),
+              widget: const ProfilesView(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _draftMap() {
+    final l = context.appLocalizations;
+    final List<RouteIntent> sample;
+    try {
+      sample = RouteIntent.parse(l.agentRouteExample);
+    } on FormatException {
+      return ListFooter(text: l.agentRouteExample, last: true);
+    }
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: _input,
+      builder: (context, value, child) {
+        final empty = value.text.trim().isEmpty;
+        if (!empty && value.composing.isCollapsed) {
+          try {
+            return AgentRouteMap(
+              routes: RouteIntent.parse(value.text),
+              title: l.agentRouteDraft,
+              hint: l.agentDraftHint,
+            );
+          } on FormatException {
+            // Keep the example visible while the next clause is incomplete.
+          }
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AgentRouteMap(
+              routes: sample,
+              title: l.agentSample,
+              hint: l.agentRouteExample,
+            ),
+            if (empty) ...[
+              const SizedBox(height: 12),
+              OutlinedButton(
+                onPressed: _busy
+                    ? null
+                    : () {
+                        _input.text = l.agentRouteExample;
+                        _preview();
+                      },
+                child: Text(l.agentTryExample),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 
@@ -320,6 +394,13 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
       }
       items.add(
         ListItem(
+          leading: GlyphIcon(
+            rule == null ? AppGlyphs.warning : AppGlyphs.checkCircle,
+            size: 20,
+            color: rule == null
+                ? context.colorScheme.warning
+                : context.colorScheme.success,
+          ),
           title: Text(
             '${intent.service} → ${!known
                 ? intent.destination
@@ -346,11 +427,27 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
               if (needsDomain) l.invalidHostContent,
             ].join('\n'),
           ),
-          trailing: Text(known ? l.edit : l.select),
+          trailing: Text(
+            known ? l.edit : l.select,
+            style: AppTextStyle.footnote
+                .of(context, emphasized: true)
+                .copyWith(color: context.colorScheme.primary),
+          ),
           onTap: () => _choose(index, targets, target),
         ),
       );
     }
+    return _reviewList(profile, mode, before, items, desired);
+  }
+
+  Widget _reviewList(
+    Profile profile,
+    Mode mode,
+    List<Rule> before,
+    List<Widget> items,
+    List<Rule> desired,
+  ) {
+    final l = context.appLocalizations;
     RuleBatch? batch;
     if (desired.length == _draft.length) {
       try {
@@ -361,6 +458,7 @@ class _AgentHomeState extends ConsumerState<AgentHome> {
     }
     final plan = batch;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         generateSection(
           title: l.preview,

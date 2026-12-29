@@ -9,14 +9,43 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
+  String get agentPrompt => '앱별로 어떤 경로를 사용할까요?';
+
+  @override
+  String get agentSample => '라우팅 예시';
+
+  @override
+  String get agentTryExample => '예시 사용';
+
+  @override
+  String get agentProfileHint => '노드를 찾고 규칙을 적용하려면 프로필을 선택하세요.';
+
+  @override
+  String get flowDemo => '데모 데이터';
+
+  @override
+  String get flowDemoStart => '데모 보기';
+
+  @override
+  String get flowDemoEnd => '데모 종료';
+
+  @override
+  String get flowDemoNotice => '연결과 속도는 시뮬레이션입니다. 요청을 보내거나 네트워크 설정을 변경하지 않습니다.';
+
+  @override
   String get agentRoutes => '로컬 라우팅';
 
   @override
   String get agentChat => '모델과 대화';
 
   @override
-  String get agentRouteHelp =>
-      'API 키 없이 기기에서 처리합니다. 쉼표나 줄바꿈으로 최대 20개까지 입력하세요. 예시를 눌러 보세요.';
+  String get agentRouteHelp => 'API 키 없이 기기에서 처리합니다. 쉼표나 줄바꿈으로 최대 20개까지 입력하세요.';
+
+  @override
+  String get agentRouteDraft => '라우팅 초안';
+
+  @override
+  String get agentDraftHint => '미리보기에서 노드를 확인하세요. 적용하기 전까지 설정은 변경되지 않습니다.';
 
   @override
   String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';

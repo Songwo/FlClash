@@ -8,7 +8,7 @@
 
 [English](README.md) · **简体中文**
 
-**Agent 开发分支** · 在「工具 → AI 助手」输入「抖音直连，TikTok 走英国，Muse 走美国」，预览后确认即可。Windows 用户可在「智能共存」中为 WireGuard 保留内网路由和 DNS，在「实时流向」里查看连接经过的节点。本地分流无需密钥。下方上游下载包不含这些功能。[查看使用说明](AGENT_zh_CN.md)
+**Agent 开发分支** · 桌面侧栏可直达「AI 助手」和「实时流向」，移动端从「工具」进入。在助手中输入「抖音直连，TikTok 走英国，Muse 走美国」，核对节点后再应用。本地解析无需密钥。离线时可用「演示流量」查看模拟路径。Windows 用户可在「智能共存」中为 WireGuard 保留内网路由和 DNS。下方上游下载包不含这些功能。[查看使用说明](AGENT_zh_CN.md)
 
 [![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)

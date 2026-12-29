@@ -9,6 +9,32 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get agentPrompt => 'Quel trajet pour chaque application ?';
+
+  @override
+  String get agentSample => 'Exemples de routage';
+
+  @override
+  String get agentTryExample => 'Essayer cet exemple';
+
+  @override
+  String get agentProfileHint =>
+      'Choisissez un profil pour associer les nœuds et appliquer les règles.';
+
+  @override
+  String get flowDemo => 'Données simulées';
+
+  @override
+  String get flowDemoStart => 'Voir la démo';
+
+  @override
+  String get flowDemoEnd => 'Quitter la démo';
+
+  @override
+  String get flowDemoNotice =>
+      'Les connexions et débits sont simulés. Aucune requête ni modification des réglages réseau.';
+
+  @override
   String get agentRoutes => 'Routage local';
 
   @override
@@ -16,7 +42,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get agentRouteHelp =>
-      'Traitement local sans clé API. Jusqu’à 20 règles, séparées par des virgules ou des retours à la ligne. Touchez l’exemple.';
+      'Traitement local sans clé API. Jusqu’à 20 règles, séparées par des virgules ou des retours à la ligne.';
+
+  @override
+  String get agentRouteDraft => 'Brouillon de routage';
+
+  @override
+  String get agentDraftHint =>
+      'Vérifiez les nœuds dans l’aperçu. Rien ne change avant votre confirmation.';
 
   @override
   String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';

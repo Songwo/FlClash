@@ -105,6 +105,54 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// No description provided for @agentPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which apps should use which routes?'**
+  String get agentPrompt;
+
+  /// No description provided for @agentSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example routes'**
+  String get agentSample;
+
+  /// No description provided for @agentTryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try example'**
+  String get agentTryExample;
+
+  /// No description provided for @agentProfileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a profile to match nodes and apply rules.'**
+  String get agentProfileHint;
+
+  /// No description provided for @flowDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data'**
+  String get flowDemo;
+
+  /// No description provided for @flowDemoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Try demo'**
+  String get flowDemoStart;
+
+  /// No description provided for @flowDemoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit demo'**
+  String get flowDemoEnd;
+
+  /// No description provided for @flowDemoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections and rates are simulated. No requests are sent or network settings changed.'**
+  String get flowDemoNotice;
+
   /// No description provided for @agentRoutes.
   ///
   /// In en, this message translates to:
@@ -120,8 +168,20 @@ abstract class AppLocalizations {
   /// No description provided for @agentRouteHelp.
   ///
   /// In en, this message translates to:
-  /// **'Processed locally, no API key needed. Enter up to 20 routes separated by commas or new lines. Tap the example to try it.'**
+  /// **'No API key needed. Up to 20 routes are parsed locally. Separate them with commas or new lines.'**
   String get agentRouteHelp;
+
+  /// No description provided for @agentRouteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Route draft'**
+  String get agentRouteDraft;
+
+  /// No description provided for @agentDraftHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview to check the actual nodes. Nothing changes until you apply.'**
+  String get agentDraftHint;
 
   /// No description provided for @agentRouteExample.
   ///

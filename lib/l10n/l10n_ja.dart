@@ -9,14 +9,43 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get agentPrompt => 'アプリごとにどの経路を使いますか？';
+
+  @override
+  String get agentSample => '振り分けの例';
+
+  @override
+  String get agentTryExample => '例を試す';
+
+  @override
+  String get agentProfileHint => 'プロファイルを選択するとノードの照合とルールの適用ができます。';
+
+  @override
+  String get flowDemo => 'デモデータ';
+
+  @override
+  String get flowDemoStart => 'デモを表示';
+
+  @override
+  String get flowDemoEnd => 'デモを終了';
+
+  @override
+  String get flowDemoNotice => '接続と速度はシミュレーションです。リクエストの送信やネットワーク設定の変更は行いません。';
+
+  @override
   String get agentRoutes => 'ローカル振り分け';
 
   @override
   String get agentChat => 'モデルとチャット';
 
   @override
-  String get agentRouteHelp =>
-      '端末で処理します。API キーは不要です。改行かカンマで最大 20 件入力できます。例をタップして試せます。';
+  String get agentRouteHelp => '端末で処理します。API キーは不要です。改行かカンマで最大 20 件入力できます。';
+
+  @override
+  String get agentRouteDraft => '振り分けの下書き';
+
+  @override
+  String get agentDraftHint => 'プレビューでノードを確認してください。適用するまで設定は変わりません。';
 
   @override
   String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';

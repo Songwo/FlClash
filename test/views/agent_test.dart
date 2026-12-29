@@ -10,6 +10,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/views/agent.dart';
+import 'package:fl_clash/views/agent_composer.dart';
 import 'package:fl_clash/views/agent_routes.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -113,6 +114,75 @@ Future<void> _tap(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets('typing shows a draft and the keyboard shortcut only previews', (
+    tester,
+  ) async {
+    final setup = await _pump(tester, const AgentHome(), width: 1060);
+    await tester.enterText(find.byType(TextField).first, 'TikTok via UK');
+    await tester.pump();
+    expect(find.text('Try example'), findsNothing);
+    expect(find.text('Route draft'), findsOneWidget);
+    expect(find.text('UK'), findsOneWidget);
+    expect(find.text('Apply now'), findsNothing);
+    final modifier = system.isMacOS
+        ? LogicalKeyboardKey.metaLeft
+        : LogicalKeyboardKey.controlLeft;
+    await tester.sendKeyDownEvent(modifier);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.sendKeyUpEvent(modifier);
+    await tester.pumpAndSettle();
+    expect(find.text('TikTok → London'), findsOneWidget);
+    expect(find.text('Apply now'), findsOneWidget);
+    expect(setup.applied, 0);
+  });
+
+  testWidgets('desktop example opens a side-by-side review without saving', (
+    tester,
+  ) async {
+    final setup = await _pump(tester, const AgentHome(), width: 1140);
+    final input = find.byType(TextField).first;
+    final map = find.byType(AgentRouteMap);
+    expect(
+      tester.getTopLeft(map).dx,
+      greaterThan(tester.getTopRight(input).dx),
+    );
+    await _tap(tester, 'Try example');
+    final request = tester.widget<TextField>(input).controller!.text;
+    expect(request, contains('TikTok'));
+    final london = find.text('TikTok → London');
+    expect(
+      tester.getTopLeft(london).dx,
+      greaterThan(tester.getTopRight(input).dx),
+    );
+    expect(find.text('Apply now'), findsOneWidget);
+    expect(setup.applied, 0);
+
+    tester.view.physicalSize = const Size(380, 920);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(london).dy,
+      greaterThan(tester.getBottomLeft(input).dy),
+    );
+    expect(tester.widget<TextField>(input).controller!.text, request);
+    await tester.enterText(input, 'Muse via US');
+    await tester.pumpAndSettle();
+    expect(find.text('Apply now'), findsNothing);
+    expect(setup.applied, 0);
+  });
+
+  testWidgets('an unbound draft shows destinations but cannot apply them', (
+    tester,
+  ) async {
+    final setup = await _pump(tester, const AgentHome(), hasProfile: false);
+    await tester.enterText(find.byType(TextField).first, 'TikTok via UK');
+    await _tap(tester, 'Preview');
+    final map = tester.widget<AgentRouteMap>(find.byType(AgentRouteMap));
+    expect(map.hint, contains('Select a profile'));
+    expect(map.routes.single.destination, 'UK');
+    expect(find.text('Apply now'), findsNothing);
+    expect(setup.applied, 0);
+  });
+
   testWidgets('local routing previews, validates, applies and undoes a batch', (
     tester,
   ) async {

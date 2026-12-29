@@ -9,6 +9,32 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get agentPrompt => '¿Qué ruta debe usar cada aplicación?';
+
+  @override
+  String get agentSample => 'Rutas de ejemplo';
+
+  @override
+  String get agentTryExample => 'Probar ejemplo';
+
+  @override
+  String get agentProfileHint =>
+      'Elige un perfil para asignar nodos y aplicar las reglas.';
+
+  @override
+  String get flowDemo => 'Datos de prueba';
+
+  @override
+  String get flowDemoStart => 'Ver demo';
+
+  @override
+  String get flowDemoEnd => 'Salir de la demo';
+
+  @override
+  String get flowDemoNotice =>
+      'Las conexiones y velocidades son simuladas. No se envían solicitudes ni se cambian los ajustes de red.';
+
+  @override
   String get agentRoutes => 'Enrutamiento local';
 
   @override
@@ -16,7 +42,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get agentRouteHelp =>
-      'Se procesa en el dispositivo sin clave API. Hasta 20 rutas separadas por comas o saltos de línea. Pulsa el ejemplo.';
+      'Se procesa en el dispositivo sin clave API. Hasta 20 rutas separadas por comas o saltos de línea.';
+
+  @override
+  String get agentRouteDraft => 'Borrador de rutas';
+
+  @override
+  String get agentDraftHint =>
+      'Comprueba los nodos en la vista previa. Nada cambiará hasta que confirmes.';
 
   @override
   String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';

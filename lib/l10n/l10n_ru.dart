@@ -9,6 +9,32 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
+  String get agentPrompt => 'Как направить трафик каждого приложения?';
+
+  @override
+  String get agentSample => 'Примеры маршрутов';
+
+  @override
+  String get agentTryExample => 'Попробовать пример';
+
+  @override
+  String get agentProfileHint =>
+      'Выберите профиль, чтобы подобрать узлы и применить правила.';
+
+  @override
+  String get flowDemo => 'Демо-данные';
+
+  @override
+  String get flowDemoStart => 'Демо';
+
+  @override
+  String get flowDemoEnd => 'Выйти из демо';
+
+  @override
+  String get flowDemoNotice =>
+      'Подключения и скорости смоделированы. Запросы не отправляются, настройки сети не изменяются.';
+
+  @override
   String get agentRoutes => 'Локальная маршрутизация';
 
   @override
@@ -16,7 +42,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get agentRouteHelp =>
-      'Обработка на устройстве без ключа API. До 20 правил через запятую или с новой строки. Нажмите на пример.';
+      'Обработка на устройстве без ключа API. До 20 правил через запятую или с новой строки.';
+
+  @override
+  String get agentRouteDraft => 'Черновик маршрутов';
+
+  @override
+  String get agentDraftHint =>
+      'Проверьте узлы в предпросмотре. Изменения вступят в силу после подтверждения.';
 
   @override
   String get agentRouteExample => 'Douyin → DIRECT, TikTok → UK, Muse → US';

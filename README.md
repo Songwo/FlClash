@@ -8,7 +8,7 @@ A multi-platform proxy client based on the Concord core. Simple to use, open sou
 
 **English** · [简体中文](README_zh_CN.md)
 
-**Agent development branch** · Open Tools → AI Agent to preview routing requests such as `Douyin direct, TikTok via UK, Muse via US`. Smart coexistence protects split WireGuard routes and DNS on Windows. Live traffic shows apps, destinations and the outbound nodes reported by the core. These additions are available on this branch only. [使用说明](AGENT_zh_CN.md)
+**Agent development branch** · Open AI Agent or Live traffic from the desktop sidebar or from Tools on mobile. Type `Douyin direct, TikTok via UK, Muse via US` and review the matching nodes before applying. Live traffic shows the paths reported by the core and offers an offline demo. Smart coexistence helps preserve split WireGuard routes and DNS on Windows. These additions are available on this branch only. [使用说明](AGENT_zh_CN.md)
 
 [![Release](https://img.shields.io/github/v/release/concord-net/FlClash?style=flat-square&label=release)](https://github.com/concord-net/FlClash/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/total?style=flat-square&logo=github)](https://github.com/concord-net/FlClash/releases)
