@@ -1,6 +1,6 @@
 # FlClash Agent 开发进度
 
-更新于 2026-12-29。当前本地预览为 **0.9.7-agent.6**，开发分支为
+更新于 2026-12-29。当前实验版本为 **0.9.7-agent.6**，开发分支为
 `feature/embedded-agent`。
 
 ## 当前里程碑
@@ -12,7 +12,7 @@
 | agent.3 | 实时流向图、代理链、命中规则、速率、搜索和直连/代理/拒绝筛选 | [cd66e95](https://github.com/Songwo/FlClash/commit/cd66e95bf2ad536d5b788c7793f9f9131ea12229) |
 | agent.4 | 隧道独立域后缀和服务器 IP 例外、IPv6 保护、偏好恢复和启动前复核 | [9eba98d](https://github.com/Songwo/FlClash/commit/9eba98df17cc386efb68cee72603ce9f00c74b26) |
 | agent.5 | 连续变速动画、双向光点、失焦可见时继续刷新、隐藏或暂停时停止流量订阅 | [bd76560](https://github.com/Songwo/FlClash/commit/bd765601c94c4a6f34cb175877158b32372dcf79) |
-| agent.6 | 桌面侧栏直达助手与实时流向、双栏预览、离线演示、联动选中和键盘预览 | 本地开发中 |
+| agent.6 | 桌面侧栏直达助手与实时流向、双栏预览、离线演示、联动选中和键盘预览 | [03c2bcc](https://github.com/Songwo/FlClash/commit/03c2bcc63553eda19673c847426b2a9ac83f48e4) |
 
 产品目标是让用户用「抖音直连，TikTok 走英国，Muse 走美国，Pornhub 走日本」这类指令配置分流，
 同时保留 WireGuard 的内网路由与 DNS，并能直观看到公网流量使用的出口节点。
